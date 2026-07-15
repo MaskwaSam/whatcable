@@ -130,32 +130,26 @@ struct SettingsForm: View {
 
             Section {
                 Toggle(String(localized: "Notify on cable changes", bundle: _appLocalizedBundle), isOn: $settings.notifyOnChanges)
-                if settings.notifyOnChanges {
-                    Toggle(String(localized: "Notify on app updates", bundle: _appLocalizedBundle), isOn: $settings.notifyOnUpdates)
-                        .padding(.leading, 20)
-                }
             } header: {
                 sectionHeader("Notifications")
             }
 
             Section {
-                TestKitSettingsSection()
-            } header: {
-                sectionHeader("COMMUNITY")
-            }
-
-            Section {
-                let builders = PluginRegistry.shared.settingsProSectionBuilders
-                if builders.isEmpty {
-                    Link(String(localized: "Upgrade to WhatCable Pro", bundle: _appLocalizedBundle),
-                         destination: URL(string: "https://www.whatcable.uk/pro")!)
-                } else {
-                    ForEach(builders.indices, id: \.self) { i in
-                        builders[i]()
+                HStack(alignment: .top, spacing: 8) {
+                    Image(systemName: "lock.shield")
+                        .foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(verbatim: "Local and free")
+                            .scaledFont(.body, weight: .semibold)
+                        Text(verbatim: "Cable inspection, saved tests, diagnosis, and printable FreeCAD tags stay on this Mac and use no account, subscription, paid API, update service, or diagnostic upload.")
+                            .scaledFont(.caption)
+                            .foregroundStyle(.secondary)
                     }
                 }
             } header: {
-                sectionHeader("Pro")
+                Text(verbatim: "CABLE TAGS")
+                    .scaledFont(.caption, weight: .semibold)
+                    .foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)

@@ -13,7 +13,6 @@ USB-C hides a lot under one connector. Anything from a USB 2.0 charge-only cable
 [![Latest release](https://img.shields.io/github/v/release/darrylmorley/whatcable)](https://github.com/darrylmorley/whatcable/releases/latest)
 [![Platform](https://img.shields.io/badge/platform-macOS%2014%2B-blue)](https://github.com/darrylmorley/whatcable)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![WhatCable Pro](https://img.shields.io/badge/WhatCable%20Pro-%C2%A39.99-orange)](https://whatcable.uk/pro)
 
 ![WhatCable popover](docs/screenshot.webp)
 
@@ -36,6 +35,8 @@ Per port, in plain English:
 - **Attached USB devices:** storage, hubs, and peripherals listed under the physical port they're plugged into, with their negotiated speed
 - **Thunderbolt fabric:** when a Thunderbolt / USB4 link is active, shows per-lane speed, generation (TB3, TB4, TB5), and the full switch topology for multi-hop connections through docks
 - **Cable identification:** if the cable's e-marker fingerprint matches a known cable in the bundled database, the brand and model are shown alongside the raw specs
+- **Saved cable tests:** name a cable, add notes, and explicitly record the current test snapshot under a named setup so repeated results can be compared locally
+- **Printable cable tags:** create a local FreeCAD plate labelled with the cable speed, with a through-hole for string or a small cable tie
 - **Active transports:** USB 2 / USB 3 / Thunderbolt / DisplayPort
 - **Desktop widget:** small, medium, and large WidgetKit widgets showing live cable status on your desktop
 - **⌥-click** the menu bar icon (or flip the toggle in Settings) to reveal the underlying IOKit properties for engineers
@@ -49,28 +50,55 @@ Click the **gear icon** in the popover header to open Settings, where you can:
 - Show technical details (the same raw IOKit data that ⌥-click reveals)
 - Switch language (English, Armenian, Brazilian Portuguese, Dutch, French, German, Hindi, Italian, Japanese, Korean, Latvian, Norwegian, Polish, Russian, Simplified Chinese, Spanish, Traditional Chinese, Turkish, Ukrainian, or follow your system default)
 - Get notifications when cables are connected or disconnected
-- Contribute anonymised port and power diagnostics to improve hardware coverage (opt-in, manual)
 
-Right-click the menu bar icon for **Refresh**, a **Keep window open** toggle (handy for screenshots and demos), and **Settings…**. The Pro screens (**Power Monitor**, **Negotiation Diagnostics**, **Display Diagnostics**, **Saved Cables**) and **Licence…** live here too. Below those: **Check for Updates…**, **Contribute Diagnostic Data…**, **About**, **WhatCable on GitHub**, and **Quit**.
+Right-click the menu bar icon for **Refresh**, a **Keep window open** toggle (handy for screenshots and demos), **Saved Cables**, and **Settings…**. Below those: **About**, **WhatCable on GitHub**, and **Quit**.
 
-## WhatCable Pro
+## Cable quality evidence
 
-WhatCable is free and open source. If you find it useful, you can support the project by picking up [WhatCable Pro](https://whatcable.uk/pro), which unlocks extra features:
+Each live port includes an expandable **Cable quality** card. It reports the evidence separately instead of collapsing capability, identity, and behaviour into an opaque score—a cable is good when it reliably meets its own claims, not simply because it advertises the highest numbers.
 
-- **Cable history:** add a cable, give it a name, and WhatCable keeps a record of how it actually performs over time. It recognises the cable on later connections and builds a timeline: when you last used it, what it negotiated, whether it's been misbehaving. A saved-cables list, an all-time summary per cable, and a verdict right on the port card.
-- Live power metering and PD contract inspection
-- Power Monitor with a live system power-input graph
-- **Negotiation Diagnostics:** the full per-connection breakdown, what the Mac port, cable, and device each support vs what was negotiated, side by side with the weak link highlighted, plus an e-marker vs Thunderbolt-controller cross-check
-- **Display Diagnostics:** reads your monitor's live display mode straight from macOS and compares it against what the DisplayPort link is carrying, so a screen stuck below its top resolution or refresh has an explanation. Shows the true resolution even on 5K and 6K displays, confirms full quality when a screen reaches its top mode via compression (DSC), and names any HDMI or DisplayPort adapter in the chain
-- Port health counters and cable resistance estimation
-- **Terminal dashboard:** a live full-screen view of every port, power, and Thunderbolt for the SSH and tmux crowd. Three screens (Overview, Negotiation, Power), Tab to switch, with a plain cable-health verdict per port. Run `whatcable --dashboard`
-- Pin diagrams and liquid detection status
-- Pro screens open inside the app, with an optional detach into their own window
-- Works even on Macs that don't expose live per-port metering
+- **Data claim versus observed link:** compares the e-marker's claimed data tier with the active link and the limits reported by the Mac and attached device. A negotiated tier is useful evidence, but is not a sustained-throughput or bit-error-rate test.
+- **Rated power versus negotiated power:** compares the cable's advertised wattage with the live USB-PD contract. The negotiated wattage is a ceiling agreed by the devices, not proof that the cable continuously delivered that load.
+- **Connection-loop resistance:** when exactly one mapped port is drawing power, the app collects varied-load samples and reports resistance only after the estimate is stable. This includes the cable conductors, both plugs, contacts, and ground return; it is not a cable-body-only measurement.
+- **Session stability:** watches for repeated connection drops, persistent below-claim behaviour, and increases in the port's overcurrent counter. A lone transient remains a caution unless it repeats or persists.
+- **Identity context:** shows e-marker consistency plus VID, PID, revision, and USB-IF XID when available. An XID can help identify an e-marker, but its presence does not by itself prove retail-cable certification or authenticity, and its absence is not a quality failure.
 
-One-time purchase, works on up to 2 Macs. See [whatcable.uk/pro](https://whatcable.uk/pro) for details.
+The Mac cannot directly determine sustained payload throughput, bit-error rate, shielding or EMI performance, internal wire construction, mechanical durability, or authenticity. Those require suitable test equipment, physical inspection, certification records, or comparison with a known-good cable.
 
-[![Buy WhatCable Pro](https://img.shields.io/badge/Buy%20WhatCable%20Pro-%C2%A39.99-orange?style=for-the-badge)](https://whatcable.uk/pro)
+## Saved cables and repeat tests
+
+On a connected port, choose **Save cable test** (or **Record test** for a saved candidate), confirm the physical cable, and name the setup. Open **Saved Cables** to review, rename, or delete the resulting history. Recording is always explicit: WhatCable does not silently add snapshots in the background. Each snapshot is filed under a setup name you choose, such as `MacBook Pro + TB5 dock` or `Mac mini + 100W charger`, so later tests can be compared in context.
+
+The history stays conservative about what repeated observations mean:
+
+- **Cross-setup:** the same concrete fault or below-claim behaviour appears across different named setups, making the cable or its connectors the more plausible common factor.
+- **Setup-specific:** the result appears only with one setup, so the host, dock, charger, device, or combination may be responsible.
+- **Insufficient:** there are not enough comparable snapshots to attribute the result yet.
+
+Cable identity is not always unique. Multiple identical cables can share the same e-marker fingerprint, and unmarked cables may expose no stable cable identity at all. WhatCable therefore makes you confirm the physical record before appending a test and gives every saved cable a short code such as `C-7F3A`. Mark that code on the cable or include it on the printable speed tag to distinguish physical copies.
+
+A recorded speed tier is the link's negotiated signalling ceiling, not measured sustained payload throughput. Likewise, a USB-PD contract records the negotiated voltage/current ceiling, not continuous delivered power. Saved history preserves those snapshots as evidence without turning them into benchmark claims.
+
+Saved names, notes, setup labels, and test history are JSON files in WhatCable's local Application Support folder. This workflow needs no account, subscription, or cloud service.
+
+## Printable FreeCAD cable tags
+
+This fork's cable-inspection and tag workflow is fully local and free. It uses no account, subscription, paid API, or cloud generation service.
+
+On a connected port, click **Make printable tag**. The editor previews a rounded 56 × 18 × 2.4 mm plate with raised speed text and a 4.5 mm string hole. All dimensions and the text can be changed before export.
+
+The label preserves the difference between cable capability and connection speed:
+
+- `40 Gb/s` means the cable's e-marker advertises a 40 Gb/s maximum.
+- `40 Gb/s+` means this Mac observed the cable carrying at least 40 Gb/s; the cable may support more.
+
+Export always creates a transparent, editable job folder containing `parameters.json`, `generate_tag.py`, instructions, and a validation result. If [FreeCAD 1.1+](https://www.freecad.org/downloads.php) is installed, the app also creates:
+
+- `.FCStd` — the editable FreeCAD document
+- `.step` — a portable solid model
+- `.stl` — the print-ready mesh
+
+Without FreeCAD, the recipe is still saved and can be generated later with the free `freecadcmd` tool. The generator never contacts the internet.
 
 ## Install
 
@@ -131,27 +159,11 @@ whatcable                # human-readable summary of every port
 whatcable --json         # structured JSON, pipe into jq
 whatcable --watch        # stream updates as cables come and go (Ctrl+C to exit)
 whatcable --raw          # include underlying IOKit properties
-whatcable --report       # open a pre-filled GitHub issue for the connected cable
-whatcable --test-kit     # run diagnostic probes and submit anonymised data
 whatcable --desktop      # launch the GUI app in Dock mode
 whatcable --popover      # launch the GUI app in menu bar mode
 whatcable --version
 whatcable --help
 ```
-
-Pro from the command line:
-
-```bash
-whatcable --monitor                        # Pro: live power telemetry (Ctrl+C to exit)
-whatcable --monitor-json                   # Pro: live power telemetry as newline-delimited JSON
-whatcable --dashboard                      # Pro: full-screen TUI dashboard (Tab cycles screens, q quits)
-whatcable --activate XXXX-XXXX-XXXX-XXXX   # validate and store a Pro licence
-whatcable --licence                        # show current licence status
-whatcable --deactivate                     # remove the stored licence
-whatcable --pro                            # show Pro features, open purchase page
-```
-
-The CLI prints a one-line Pro hint at the end of plain text output for unlicensed users. Run `whatcable --silence-pro-hints` to hide it (or `--show-pro-hints` to bring it back). Suppressed automatically when output is piped, redirected, or used with `--json`.
 
 If you installed the `.app` manually rather than via Homebrew, the CLI lives at `WhatCable.app/Contents/Helpers/whatcable`. Symlink it into your PATH if you want it on the shell:
 
@@ -247,13 +259,9 @@ cp .env.example .env
 
 ## Privacy
 
-WhatCable reads USB-C port state directly from IOKit on your Mac. All of that happens locally. Nothing is sent anywhere automatically.
+WhatCable reads USB-C port state directly from IOKit on your Mac. Saved cable names, notes, setup labels, and recorded test history are stored as local JSON in WhatCable's Application Support folder. Cable inspection, saved tests, diagnosis, and tag generation stay on your Mac. The app performs no automatic update check and includes no cable-report or diagnostic-upload workflow.
 
-**Cable reports:** If you use the "Report this cable" button on an e-marked cable, WhatCable builds a pre-filled GitHub issue containing the cable's vendor ID, product ID, and capability flags (VDOs). Your browser opens with that data in the issue form. Nothing is submitted until you click the button in GitHub yourself. Once submitted, the issue is public.
-
-**Update checks:** WhatCable checks the GitHub Releases API about once every six hours to see if a newer version is available. No personal data or hardware info is included in that request.
-
-**Diagnostic data:** Settings has an opt-in **Contribute Diagnostic Data** button. When you press it, WhatCable collects anonymised USB-C port and power IOKit details from your Mac and submits them to help improve hardware coverage. It only runs when you click it; nothing is collected or sent unless you choose to.
+The **WhatCable on GitHub** help item and **Get FreeCAD** link are ordinary user-invoked links. They open only when you choose them and are not required for cable reading or saved tests.
 
 ## Contributing
 
@@ -267,7 +275,7 @@ Issues and PRs welcome. The code is small and tries to stay readable.
 | [`Sources/WhatCableCore/`](Sources/WhatCableCore/) | Shared diagnostic logic, PD bit decoding, text formatting |
 | [`Sources/WhatCableDarwinBackend/`](Sources/WhatCableDarwinBackend/) | IOKit watchers (port state, PD identity, power sources, USB devices, Thunderbolt fabric) |
 | [`Sources/WhatCableAppKit/`](Sources/WhatCableAppKit/) | Plugin registry and extension points (hooks for Pro features, CLI commands, menu items) |
-| [`Sources/WhatCablePlugins/`](Sources/WhatCablePlugins/) | Pro features (power metering, licence, cable and display diagnostics, liquid detection) |
+| [`Sources/WhatCablePlugins/`](Sources/WhatCablePlugins/) | Optional plugin bootstrap (empty in this local/free build) |
 | [`Sources/WhatCableWidget/`](Sources/WhatCableWidget/) | WidgetKit extension (small/medium/large desktop widgets) |
 | [`Sources/WhatCableCLI/`](Sources/WhatCableCLI/) | CLI binary, shares Core/Backend/Plugins with the app |
 
@@ -287,14 +295,6 @@ To add a new language:
 6. Add the language code to `CFBundleLocalizations` in [`scripts/smoke-test.sh`](scripts/smoke-test.sh)
 
 The Settings language picker builds itself from the bundled `.lproj` resources, so a new language appears there automatically once the files are in place.
-
-### Diagnostic data
-
-The single most helpful thing you can do is hit **Contribute Diagnostic Data** in Settings. It runs a short set of C probes that gather anonymised port and power data from your Mac, then submits the results. The whole process takes a few seconds, nothing is sent without your explicit click, and no personal information is included.
-
-More device data means better hardware coverage, fewer edge-case bugs, and more accurate diagnostics for everyone. If you have unusual hardware (docks, hubs, TB5 gear, high-wattage chargers), your report is especially valuable.
-
-Cable reports are also very welcome. If you have an e-marked cable, use the "Report this cable" button in the app (or `whatcable --report` from the CLI) to submit its fingerprint. These reports build the bundled cable database so WhatCable can show brand and model info for known cables. Every report you submit helps other users identify their cables at a glance.
 
 ## Credits
 

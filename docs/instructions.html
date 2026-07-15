@@ -362,7 +362,7 @@
 }
 </script>
 <style>
-  /* Match the home and pro page width */
+  /* Match the home page width */
   main .wrap { width: min(1120px, calc(100% - 40px)); }
   /* Grouped table of contents */
   .toc-groups {
@@ -424,7 +424,7 @@
     letter-spacing: 0.08em;
     color: var(--ink-soft);
   }
-  /* Section cards, same language as the home and pro pages */
+  /* Section cards, same language as the home page */
   .doc-card {
     background: var(--panel);
     border: 1px solid var(--line);
@@ -442,8 +442,8 @@
   .doc-card > ol,
   .doc-card .docs-faq { max-width: 760px; }
   .doc-card figure { max-width: 640px; margin: 20px 0; }
-  /* Pro feature group headings */
-  .pro-group-label {
+  /* Local tool group headings */
+  .tool-group-label {
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
@@ -530,8 +530,6 @@
       
         <a class="button secondary" href="https://github.com/darrylmorley/whatcable">GitHub</a>
       
-        <a class="button accent" href="/pro">Get Pro</a>
-      
     </div>
   </div>
 </nav>
@@ -561,12 +559,11 @@
     </ul>
   </li>
   <li class="toc-group">
-    <span class="toc-group-title">WhatCable Pro</span>
+    <span class="toc-group-title">Local cable tools</span>
     <ul>
-      <li><a href="#pro-diagnostics">Diagnostics</a></li>
-      <li><a href="#pro-power">Power &amp; charging</a></li>
-      <li><a href="#pro-health">Cable &amp; port health</a></li>
-      <li><a href="#pro-terminal">Terminal &amp; desktop</a></li>
+      <li><a href="#quality">Quality evidence</a></li>
+      <li><a href="#saved-cables">Saved cable tests</a></li>
+      <li><a href="#cable-tags">FreeCAD cable tags</a></li>
     </ul>
   </li>
   <li class="toc-group">
@@ -574,7 +571,6 @@
     <ul>
       <li><a href="#troubleshooting">Troubleshooting</a></li>
       <li><a href="#engineer">Engineer mode</a></li>
-      <li><a href="#contribute">Contribute data</a></li>
       <li><a href="#good-to-know">Good to know</a></li>
     </ul>
   </li>
@@ -663,7 +659,7 @@
 </ul>
 
 <figure>
-  <img src="/screenshot.webp?v=1.1.7" alt="WhatCable popover showing two USB-C ports. One has no e-marker yet so WhatCable offers an Add this cable action. The other is carrying both data and DisplayPort video to a 100W charger over a named Anker Thunderbolt cable that WhatCable is tracking, with a Display Diagnostics note that the video is going through a HDMI adapter holding the display below its top mode." width="480">
+  <img src="/screenshot.webp?v=1.1.7" alt="WhatCable popover showing two USB-C ports with cable identity, negotiated data speed, charging evidence, connected-device context, and local cable-test actions." width="480">
   <figcaption>The main panel. One card per port, showing what's connected and how well it's working.</figcaption>
 </figure>
 </section>
@@ -790,6 +786,8 @@
   <li><strong>Show technical details:</strong> shows the raw hardware data underneath each port card. Mainly useful for developers or when filing a bug report.</li>
   <li><strong>Hide empty ports:</strong> only show ports that have something plugged in.</li>
   <li><strong>Font size:</strong> make the text bigger or smaller (80% to 140%).</li>
+  <li><strong>Opacity:</strong> adjust the app surface from more transparent to fully opaque.</li>
+  <li><strong>Menu bar icon:</strong> choose the cable, bolt, or power symbol you prefer.</li>
   <li><strong>Show charging watts in the menu bar:</strong> when something is charging, show the live wattage next to the menu bar icon. Pick <strong>Number</strong> (a watts readout) or <strong>Bar</strong> (a small fill gauge).</li>
   <li><strong>Language:</strong> override the system language. 19 languages available: Deutsch, English, Espa&ntilde;ol, Fran&ccedil;ais, Italiano, Latvie&scaron;u, Nederlands, Norsk Bokm&aring;l, Polski, Portugu&ecirc;s (Brasil), T&uuml;rk&ccedil;e, &#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;, &#1059;&#1082;&#1088;&#1072;&#1111;&#1085;&#1089;&#1100;&#1082;&#1072;, &#2361;&#2367;&#2344;&#2381;&#2342;&#2368;, &#26085;&#26412;&#35486;, &#54620;&#44397;&#50612;, &#20013;&#25991; (&#31616;&#20307;), &#20013;&#25991; (&#32321;&#39636;), and &#1344;&#1377;&#1397;&#1381;&#1408;&#1381;&#1398;. Takes effect on next launch.</li>
 </ul>
@@ -797,18 +795,13 @@
 <h3>Notifications</h3>
 <ul>
   <li><strong>Notify on cable changes:</strong> get alerts when something is plugged in or unplugged.</li>
-  <li><strong>Notify on app updates:</strong> get a notification when a newer version of WhatCable is available.</li>
 </ul>
 
-<h3>Community</h3>
-<ul>
-  <li><strong>Contribute Diagnostic Data:</strong> optionally submit anonymous hardware data to help improve the app. Nothing is sent unless you start a run yourself.</li>
-</ul>
-
-<h3>Pro</h3>
-<ul>
-  <li>Shows a link to upgrade if you don't have Pro yet. With Pro activated, this section has toggles for Pro-specific features.</li>
-</ul>
+<h3>Cable tags</h3>
+<p>
+  Cable inspection, saved tests, diagnosis, and printable FreeCAD tags are local and free.
+  There is no account, subscription, paid API, update service, or diagnostic upload.
+</p>
 </section>
 
 <section class="doc-card">
@@ -819,192 +812,80 @@
 <ul>
   <li><strong>Refresh:</strong> re-scan all ports now.</li>
   <li><strong>Keep window open:</strong> pin the panel so it stays visible. Useful for comparing cables or taking screenshots.</li>
+  <li><strong>Saved Cables:</strong> open your local cable library, diagnosis, and per-setup test history.</li>
   <li><strong>Settings:</strong> open the Settings panel.</li>
-  <li><strong>Power Monitor</strong> <span class="pro-badge">Pro</span>: open a live power chart window.</li>
-  <li><strong>Negotiation Diagnostics</strong> <span class="pro-badge">Pro</span>: open the detailed breakdown of what each port negotiated.</li>
-  <li><strong>Display Diagnostics</strong> <span class="pro-badge">Pro</span>: open the comparison of a monitor's mode against what the DisplayPort link is carrying.</li>
-  <li><strong>Saved Cables</strong> <span class="pro-badge">Pro</span>: open your saved-cables list and per-cable history.</li>
-  <li><strong>Licence</strong> <span class="pro-badge">Pro</span>: enter or manage your Pro licence key.</li>
-  <li><strong>Check for Updates:</strong> look for a newer version.</li>
-  <li><strong>Contribute Diagnostic Data:</strong> submit anonymous hardware data to help improve the app.</li>
   <li><strong>About</strong> and <strong>WhatCable on GitHub:</strong> links to the project.</li>
   <li><strong>Quit:</strong> close the app.</li>
 </ul>
 </section>
 
-<div class="doc-part"><span class="doc-part-num">03</span><span class="doc-part-label">WhatCable Pro</span></div>
+<div class="doc-part"><span class="doc-part-num">03</span><span class="doc-part-label">Local cable tools</span></div>
 
 <section class="doc-card">
-<h2 id="pro">Pro features</h2>
+<h2 id="quality">Quality evidence and diagnosis</h2>
 <p>
-  <a href="/pro">WhatCable Pro</a> is a one-time purchase that adds deeper diagnostics on top of everything in the free app. All free features stay free forever. Pro adds the following:
+  Each live port card keeps capability separate from quality. WhatCable combines the
+  cable's reported identity with the negotiated data link, power evidence, stability
+  observations, and any readable electrical signals. It shows what is confirmed,
+  what looks concerning, and what could not be measured instead of inventing a score.
+</p>
+<p>
+  This analysis runs on your Mac. It needs no account, licence, subscription, paid API,
+  or network connection.
 </p>
 </section>
 
 <section class="doc-card">
-<p class="pro-group-label" id="pro-diagnostics">Diagnostics</p>
+<p class="tool-group-label" id="saved-cables">Saved cable tests</p>
 
-<h3>Negotiation Diagnostics <span class="pro-badge">Pro</span></h3>
+<h3>Compare the same cable in several setups</h3>
 <p>
-  The free app gives a one-line summary of what's limiting a connection. Pro shows the full picture: what the Mac port, the cable, and the device each support, side by side with what was actually agreed, with the weak link highlighted. It also cross-checks the cable against the Thunderbolt controller to catch cables that under-report their capabilities. Each screen can pop out into its own window so you can keep it open while you swap cables.
-</p>
-
-<figure>
-  <img src="/screenshot-negotiation-diagnostics.webp" alt="Negotiation Diagnostics screen showing per-port power and data-speed breakdowns with the bottleneck highlighted" loading="lazy" width="480">
-  <figcaption>Negotiation Diagnostics: what each part of the chain supports vs. what was actually negotiated.</figcaption>
-</figure>
-
-<h3>Display Diagnostics <span class="pro-badge">Pro</span></h3>
-<p>
-  The same weak-link idea, applied to video. WhatCable reads your monitor's capability and its live on-screen mode straight from macOS and compares them against what the DisplayPort link is actually carrying, so a screen stuck below its top resolution or refresh has an explanation you can act on. It shows the monitor's native and top modes, what the link is delivering, the lanes in use against those available, and the link rate. Because it reads the live mode, the resolution is right even on 5K and 6K displays, and when a screen reaches its top mode using compression (DSC) it confirms you're at full quality instead of guessing. If a USB-C to HDMI or DisplayPort adapter is in the chain, it names what the adapter reports itself as, which is often the real cap. It only says "not the cable" when the evidence shows it (a Thunderbolt tunnel, or every lane already in use), and otherwise points at the likely cause without crying wolf, since a shortfall can also just be the mode you have selected.
-</p>
-
-<figure>
-  <img src="/screenshot-display-diagnostics.webp" alt="Display Diagnostics screen showing a monitor's top mode against what the DisplayPort link is carrying, with the adapter named and the shortfall highlighted" loading="lazy" width="480">
-  <figcaption>Display Diagnostics: what your monitor can do vs what the link is carrying, with the limiting factor named.</figcaption>
-</figure>
-
-<h3>DP Alt Mode details <span class="pro-badge">Pro</span></h3>
-<p>
-  When a monitor is connected over USB-C, see the lane count, link speed, and full display info (model, manufacturer, year). Shows whether the display signal is tunneled through Thunderbolt or running natively.
-</p>
-
-<figure>
-  <img src="/screenshot-dp-altmode.webp" alt="Pro diagnostics screen for a USB-C port driving a display, showing the device identity and a pin diagram with the DP four-lane routing" loading="lazy">
-  <figcaption>Display details: device identity, pin diagram with lane routing, and port health on one screen.</figcaption>
-</figure>
-</section>
-
-<section class="doc-card">
-<p class="pro-group-label" id="pro-history">Cable history</p>
-
-<h3>Cable history <span class="pro-badge">Pro</span></h3>
-<p>
-  Add a cable, give it a name, and WhatCable starts keeping a record of how it actually performs over time, not just a snapshot of the moment it's plugged in. It recognises the cable on later connections from its e-marker fingerprint and builds up a timeline: when you last used it, what it negotiated each time, and whether it has been misbehaving.
+  Choose <strong>Save cable test</strong> on a live port, give the physical cable a name,
+  and describe the setup. Use the same setup name for a repeat test, or a different name
+  when you change the Mac, port, dock, charger, adapter, or device. Later connections can
+  be matched by e-marker as a hint, but WhatCable still lets you choose the physical cable
+  because identical cables may share the same e-marker data.
 </p>
 <p>
-  You get a saved-cables list, an all-time summary per cable (best and typical data speed, charging power, fault counts), and a verdict right on the port card so you don't have to dig. A per-cable graph plots its data speed over time against its rated ceiling, with 7-day, 30-day, and all-time views. Cables you haven't added still get the live reading as before, they just aren't recorded. Localised in 19 languages.
+  Each snapshot preserves the host and port, data and power evidence, quality outcome,
+  live stability observations, and electrical evidence when macOS exposes it. Open
+  <strong>Saved Cables</strong> to compare tests and see a diagnosis across setups.
+  The library is a local JSON file; it is not uploaded.
 </p>
 
 <figure>
   <img src="/screenshot-cable-history.webp" alt="Saved Cables screen showing a named Anker Thunderbolt cable with a Performing verdict, last seen one second ago, and History, Rename, and Delete actions" loading="lazy" width="480">
-  <figcaption>The Saved Cables list: each cable you've added, with a verdict, when it was last seen, and quick actions.</figcaption>
+  <figcaption>The Saved Cables list keeps each physical cable and its local test history together.</figcaption>
 </figure>
 
 <figure>
   <img src="/screenshot-cable-history-graph.webp" alt="Cable history detail showing a named Anker Thunderbolt cable, its rated 40 Gbps reference line, and observed data-speed points over a 30-day window" loading="lazy" width="480">
-  <figcaption>Per-cable history: data speed over time against the cable's rated ceiling. Switch between 7-day, 30-day, and all-time views.</figcaption>
+  <figcaption>Per-cable history makes it easier to compare repeated tests and different setups.</figcaption>
 </figure>
 </section>
 
 <section class="doc-card">
-<p class="pro-group-label" id="pro-power">Power &amp; charging</p>
+<p class="tool-group-label" id="cable-tags">FreeCAD cable tags</p>
 
-<h3>Live power metering <span class="pro-badge">Pro</span></h3>
+<h3>Make a printable speed label</h3>
 <p>
-  Real-time watts, amps, and voltage per port, updated every two seconds. See exactly what your cable is delivering right now, not just what was agreed on paper.
+  Choose <strong>Make printable tag</strong> on a live port, or <strong>Make tag</strong>
+  from a saved cable. WhatCable fills the plate text from the best available speed
+  evidence and, for saved cables, adds the physical cable's short code. You can edit
+  the label, plate dimensions, raised-text height, and string-hole diameter before export.
 </p>
-
-<h3>PD contract inspector <span class="pro-badge">Pro</span></h3>
 <p>
-  See the full power delivery contract your Mac and charger agreed on: the active voltage and current, all available power profiles decoded, and any mismatches flagged.
+  The export creates a reproducible local project. With free FreeCAD 1.1 or newer
+  installed, it also generates an editable <code>.FCStd</code> document, a STEP model,
+  and an STL print file. Without FreeCAD, the project includes <code>generate_tag.py</code>
+  and instructions so you can generate those files later.
 </p>
-
-<h3>Power monitor window <span class="pro-badge">Pro</span></h3>
-<p>
-  A dedicated window with live charts showing watts and voltage over time. Pin it while you test a charger or cable under load and watch the numbers in real time.
-</p>
-
-<figure>
-  <img src="/screenshot-power-monitor.webp" alt="Power Monitor window showing USB-C port 1 drawing 5.9W on a live chart of watts, volts, and amps, with the System Power Input panel below" loading="lazy">
-  <figcaption>Power Monitor in its own window, with live per-port watts, volts, and amps. On Macs without live per-port draw, the value shown is the negotiated maximum instead.</figcaption>
-</figure>
-
-<h3>PD event trace <span class="pro-badge">Pro</span></h3>
-<p>
-  A timeline of what happened when a cable was plugged in: the negotiation steps, any resets, and the final agreement. Useful for diagnosing flaky connections.
-</p>
-
-<h3>Cable resistance estimation <span class="pro-badge">Pro</span></h3>
-<p>
-  Estimates the electrical resistance of your cable in milliohms using real power samples. Useful for spotting worn or marginal cables before they cause problems.
-</p>
-</section>
-
-<section class="doc-card">
-<p class="pro-group-label" id="pro-health">Cable &amp; port health</p>
-
-<h3>Port health counters <span class="pro-badge">Pro</span></h3>
-<p>
-  Lifetime stats per port: how many times things have been plugged and unplugged, resets, electrical faults, and other wear indicators. See how a port has been treated over its lifetime.
-</p>
-
-<figure>
-  <img src="/screenshot-diagnostics.webp" alt="Pro diagnostics screen showing port health counters, liquid detection status, and the negotiated power contract for one port" loading="lazy">
-  <figcaption>Pro diagnostics: port health counters, liquid detection state, and power contract on one screen.</figcaption>
-</figure>
-
-<h3>Liquid detection <span class="pro-badge">Pro</span></h3>
-<p>
-  Shows whether the moisture sensor inside a USB-C port has been triggered. Useful for diagnosing intermittent charging faults, especially after a spill.
-</p>
-
-<h3>CC advertisement level <span class="pro-badge">Pro</span></h3>
-<p>
-  Shows what current level the port is advertising to connected devices. A deep diagnostic for power delivery debugging.
-</p>
-
-<h3>Raw cable identity <span class="pro-badge">Pro</span></h3>
-<p>
-  The full data that the cable's chip reported, beyond the summary the free app shows. For developers and hardware engineers who need the exact fields.
-</p>
-</section>
-
-<section class="doc-card">
-<p class="pro-group-label" id="pro-terminal">In the terminal and on the desktop</p>
-
-<h3>CLI monitor mode <span class="pro-badge">Pro</span></h3>
-<p>
-  <code>whatcable --monitor</code> streams live power and cable state to your terminal. <code>whatcable --monitor-json</code> outputs the same data as JSON for scripting.
-</p>
-
-<h3>TUI dashboard (CLI) <span class="pro-badge">Pro</span></h3>
-<p>
-  A live full-screen terminal view of ports, power, and Thunderbolt, for the SSH and tmux crowd. Three screens: Overview, Negotiation, and Power. Tab cycles screens, arrow keys select ports, q quits. Run <code>whatcable --dashboard</code>.
-</p>
-
-<figure>
-  <img src="/screenshot-dashboard-overview.webp" alt="WhatCable terminal dashboard Overview screen listing each USB-C port with its cable, negotiated data speed, power draw, and Thunderbolt state, with Power and Thunderbolt summary panels below" loading="lazy">
-  <figcaption>Overview: every port at a glance, with power and Thunderbolt summaries below.</figcaption>
-</figure>
-
-<p>
-  The <strong>Negotiation</strong> screen breaks down each link: what the Mac port, cable, and device each support against what was actually negotiated, with the bottleneck called out in plain English.
-</p>
-
-<figure>
-  <img src="/screenshot-dashboard-negotiation.webp" alt="WhatCable terminal dashboard Negotiation screen showing data speed and power for one port, with the device named as the 10 Gbps bottleneck and the charging contract explained" loading="lazy">
-  <figcaption>Negotiation: data speed and power per port, weak link highlighted.</figcaption>
-</figure>
-
-<p>
-  The <strong>Power</strong> screen shows live draw per port with a small chart, system totals at the top, and a plain cable-health verdict: it watches how a cable behaves over the session and says so if one isn't performing.
-</p>
-
-<figure>
-  <img src="/screenshot-dashboard-power.webp" alt="WhatCable terminal dashboard Power screen showing system charger totals, live per-port volts amps and watts with a draw chart, and a cable-health verdict reading Performing as expected" loading="lazy">
-  <figcaption>Power: live per-port draw, system totals, and a cable-health verdict.</figcaption>
-</figure>
-
-<h3>Widget power sparkline <span class="pro-badge">Pro</span></h3>
-<p>
-  The desktop widget shows a power chart alongside cable status, updated periodically by macOS on its own schedule (not continuously). Glance at your desktop and see charging trends without opening anything.
-</p>
-</section>
-
 <div class="note">
-  <strong>Activate Pro:</strong> right-click the WhatCable icon in the menu bar and click <strong>Licence</strong>. Paste your key and click Activate. Works on up to 2 Macs. See the <a href="/pro">Pro page</a> for pricing.
+  <strong>Local and free:</strong> tag generation uses no account, payment, API key,
+  cloud service, or background network request. The <strong>Get free FreeCAD</strong>
+  button opens the FreeCAD download page in your browser only when you click it.
 </div>
+</section>
 
 <div class="doc-part"><span class="doc-part-num">04</span><span class="doc-part-label">Help &amp; advanced</span></div>
 
@@ -1037,11 +918,6 @@
 <h3>Notifications aren't showing up</h3>
 <p>
   Check two things. First, make sure notifications are turned on in WhatCable's Settings. Second, go to macOS System Settings > Notifications > WhatCable and make sure alerts are allowed. If you clicked "Don't Allow" when first asked, you'll need to re-enable it here.
-</p>
-
-<h3>"Report this cable" isn't showing any data</h3>
-<p>
-  The report feature needs data from the cable's chip to work. If no data was read, there's nothing to report. This happens when the cable doesn't have a chip (see "Basic cable" above) or macOS hasn't queried it yet. Try a higher-wattage charger (60W+) to trigger the read.
 </p>
 
 <h3>App opens but nothing appears</h3>
@@ -1101,39 +977,12 @@
 </section>
 
 <section class="doc-card">
-<h2 id="contribute">Contribute data</h2>
-<p>
-  You can optionally submit anonymous hardware data to help WhatCable support more Mac models and cable types. Nothing is collected in the background. A submission only happens when you choose to start one and approve it.
-</p>
-<p>Three ways to start a submission:</p>
-<ul>
-  <li>Right-click the menu bar icon and choose <strong>Contribute Diagnostic Data</strong></li>
-  <li>Open <strong>Settings</strong> and look in the <strong>Community</strong> section</li>
-  <li>From a terminal: <code>whatcable --test-kit</code></li>
-</ul>
-<p>Each method shows a consent screen first, explaining exactly what will be sent.</p>
-
-<h3>What is sent</h3>
-<ul>
-  <li>Hardware data from your Mac's USB-C ports (the same data the app reads, in raw form).</li>
-  <li>Your macOS version and chip type (e.g. Apple M3 Pro).</li>
-  <li>A scrambled version of your Mac's ID, used only to group the data together. The actual ID is never stored.</li>
-</ul>
-
-<h3>What is not sent</h3>
-<ul>
-  <li>No names, email addresses, serial numbers, or personal data.</li>
-  <li>No analytics or background tracking. The only network request WhatCable makes on its own is a six-hourly update check.</li>
-  <li>Running it again from the same Mac replaces your previous submission rather than adding to it.</li>
-</ul>
-</section>
-
-<section class="doc-card">
 <h2 id="good-to-know">Good to know</h2>
 <ul>
-  <li>WhatCable checks for updates once every six hours. No analytics, no tracking. See the <a href="/privacy">privacy policy</a>.</li>
+  <li>WhatCable makes no automatic network requests and has no update, cable-report, or diagnostic-upload service. Saved tests stay in a local JSON file. See the <a href="/privacy">privacy policy</a>.</li>
+  <li>The <strong>WhatCable on GitHub</strong> help action and <strong>Get free FreeCAD</strong> action open external pages in your browser only when you click them.</li>
   <li>WhatCable reads data from the Mac's USB-C port, the connected device or charger, and the cable itself, so it can cross-check what each part of the chain reports. If a cable claims high specs but the negotiated result is lower, WhatCable will show you where the mismatch is.</li>
-  <li>The <a href="/cables">cable database</a> is built from community-reported cables. If yours isn't listed, use "Report this cable" in the app to contribute.</li>
+  <li>The <a href="/cables">cable database</a> is a bundled reference built from historical community reports and test-kit research. Your local saved tests are never uploaded to it.</li>
   <li>WhatCable includes a <a href="/cli">command-line tool</a> for developers. It ships inside the app and is on your PATH automatically if you installed via Homebrew.</li>
 </ul>
 </section>
@@ -1178,12 +1027,6 @@
         <span class="sep">·</span>
       
         <a href="/blog">Blog</a>
-        <span class="sep">·</span>
-      
-        <a href="/pro">Pro</a>
-        <span class="sep">·</span>
-      
-        <a href="/support">Support</a>
         <span class="sep">·</span>
       
         <a href="/press">Press</a>

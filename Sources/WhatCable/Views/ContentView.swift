@@ -12,9 +12,9 @@ struct ContentView: View {
     @ObservedObject private var usb3Watcher = WatcherHub.shared.usb3Watcher
     @ObservedObject private var trmWatcher = WatcherHub.shared.trmWatcher
     @ObservedObject private var displayWatcher = WatcherHub.shared.displayWatcher
+    @ObservedObject private var telemetryWatcher = WatcherHub.shared.telemetryWatcher
     @EnvironmentObject private var refresh: RefreshSignal
     @ObservedObject private var settings = AppSettings.shared
-    @ObservedObject private var updates = UpdateChecker.shared
     /// Whether this Mac has no internal battery (desktop). A hardware fact that
     /// can't change during a session, so it's resolved once at launch and used
     /// as the initial state. Resolving it here rather than in `.onAppear` means
@@ -33,25 +33,40 @@ struct ContentView: View {
 
     @ViewBuilder
     private var rootContent: some View {
-        if let route = refresh.activeProScreen,
-           let screen = PluginRegistry.shared.proScreen(id: route.id, portCard: route.portCard) {
-            ProScreenContainer(
-                isMenuBarMode: settings.useMenuBarMode,
-                isPinned: refresh.keepOpen,
-                onTogglePin: { refresh.keepOpen.toggle() },
-                onBack: { refresh.activeProScreen = nil },
-                onDetach: {
-                    DetachedProWindowManager.shared.open(route: route)
-                    refresh.activeProScreen = nil
-                }
-            ) {
-                screen
-            }
-        } else if refresh.showSettings {
-            SettingsView(dismiss: { refresh.showSettings = false })
-        } else {
+        // Keep the live port cards mounted behind drill-down surfaces. Their
+        // SessionMonitor values are connection-scoped evidence; destroying the
+        // cards merely because the user checked Saved Cables would erase the
+        // very history they are about to record.
+        ZStack {
             mainContent
+                .opacity(isShowingDrillDown ? 0 : 1)
+                .allowsHitTesting(!isShowingDrillDown)
+                .accessibilityHidden(isShowingDrillDown)
+
+            if let route = refresh.activeProScreen,
+               let screen = PluginRegistry.shared.proScreen(id: route.id, portCard: route.portCard) {
+                ProScreenContainer(
+                    isMenuBarMode: settings.useMenuBarMode,
+                    isPinned: refresh.keepOpen,
+                    onTogglePin: { refresh.keepOpen.toggle() },
+                    onBack: { refresh.activeProScreen = nil },
+                    onDetach: {
+                        DetachedProWindowManager.shared.open(route: route)
+                        refresh.activeProScreen = nil
+                    }
+                ) {
+                    screen
+                }
+            } else if refresh.showSavedCables {
+                SavedCablesView(dismiss: { refresh.showSavedCables = false })
+            } else if refresh.showSettings {
+                SettingsView(dismiss: { refresh.showSettings = false })
+            }
         }
+    }
+
+    private var isShowingDrillDown: Bool {
+        refresh.activeProScreen != nil || refresh.showSavedCables || refresh.showSettings
     }
 
     var body: some View {
@@ -117,9 +132,6 @@ struct ContentView: View {
     private var mainContent: some View {
         VStack(spacing: 0) {
             header
-            if let update = updates.available {
-                UpdateBanner(update: update)
-            }
             Divider()
             if isDesktopMac {
                 HStack(spacing: 4) {
@@ -198,7 +210,9 @@ struct ContentView: View {
                                 batteryIsCharging: batteryCharging,
                                 adapter: adapter,
                                 anotherPortActivelyCharging: port.portKey.map { key in chargingPortKeys.contains { $0 != key } } ?? false,
-                                connectionDiagnostic: faultTracker.diagnostic(for: port.portKey)
+                                connectionDiagnostic: faultTracker.diagnostic(for: port.portKey),
+                                resistanceEstimate: resistanceEstimate(for: port),
+                                qualitySampleTimestamp: telemetryWatcher.latestSnapshot?.timestamp
                             )
                         }
                         // Tunnelled devices normally nest inside their host
@@ -245,6 +259,17 @@ struct ContentView: View {
             ForEach(Array(PluginRegistry.shared.headerButtonBuilders.enumerated()), id: \.offset) { _, builder in
                 builder()
             }
+            Button {
+                refresh.activeProScreen = nil
+                refresh.showSettings = false
+                refresh.showSavedCables = true
+            } label: {
+                Image(systemName: "tray.full")
+                    .frame(width: 20, height: 20)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.borderless)
+            .help(String(localized: "Saved Cables", bundle: _coreLocalizedBundle))
             if settings.useMenuBarMode {
                 Button {
                     refresh.keepOpen.toggle()
@@ -299,15 +324,9 @@ struct ContentView: View {
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             Text(verbatim: "·").scaledFont(.caption).foregroundStyle(.secondary)
-            Button {
-                NSWorkspace.shared.open(AppInfo.releaseURL)
-            } label: {
-                Text(verbatim: "v\(AppInfo.version)")
-                    .scaledFont(.caption)
-                    .underline()
-            }
-            .buttonStyle(.plain)
-            .foregroundStyle(.tint)
+            Text(verbatim: "v\(AppInfo.version)")
+                .scaledFont(.caption)
+                .foregroundStyle(.secondary)
             Text(verbatim: "· \(AppInfo.credit)")
                 .scaledFont(.caption)
                 .foregroundStyle(.tertiary)
@@ -400,86 +419,16 @@ struct ContentView: View {
     private func matchingDevices(for port: AppleHPMInterface) -> [USBDevice] {
         port.matchingDevices(from: deviceWatcher.devices)
     }
-}
 
-struct UpdateBanner: View {
-    let update: AvailableUpdate
-    @ObservedObject private var installer = Installer.shared
-
-    var body: some View {
-        HStack(spacing: 8) {
-            Image(systemName: "arrow.down.circle.fill")
-                .foregroundStyle(.tint)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(String(localized: "WhatCable \(update.version) is available", bundle: _appLocalizedBundle))
-                    .scaledFont(.callout, weight: .bold)
-                statusLine
-                    .scaledFont(.caption).foregroundStyle(.secondary)
-            }
-            Spacer()
-            actionButtons
+    /// The voltage-drop regression is system-wide, so it belongs to a cable
+    /// only when exactly one port is drawing current. This guard prevents a
+    /// blended multi-charger reading from being blamed on either cable.
+    private func resistanceEstimate(for port: AppleHPMInterface) -> CableResistanceEstimate? {
+        guard let snapshot = telemetryWatcher.latestSnapshot,
+              SessionMonitor.resistanceAttributedPortKey(in: snapshot.portSamples) == port.portKey else {
+            return nil
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
-        .background(Color.accentColor.opacity(0.12))
-    }
-
-    @ViewBuilder
-    private var statusLine: some View {
-        switch installer.state {
-        case .idle:
-            Text(String(localized: "You're on \(AppInfo.version)", bundle: _appLocalizedBundle))
-        case .resolving:
-            Text(String(localized: "Checking for the latest version…", bundle: _appLocalizedBundle))
-        case .downloading, .verifying, .installing:
-            // When the re-check bumped to a newer release, keep saying so for
-            // the whole install (download/verify/install), not just the brief
-            // download phase, so a fast install doesn't hide the note.
-            if installer.didFindNewerVersion {
-                Text(String(localized: "Newer version found, installing it…", bundle: _appLocalizedBundle))
-            } else if case .verifying = installer.state {
-                Text(String(localized: "Verifying signature…", bundle: _appLocalizedBundle))
-            } else if case .installing = installer.state {
-                Text(String(localized: "Installing, WhatCable will relaunch", bundle: _appLocalizedBundle))
-            } else {
-                Text(String(localized: "Downloading…", bundle: _appLocalizedBundle))
-            }
-        case .failed(let message):
-            Text(String(localized: "Install failed: \(message)", bundle: _appLocalizedBundle)).foregroundStyle(.red)
-        case .blocked(let message):
-            Text(message).foregroundStyle(.orange)
-        }
-    }
-
-    @ViewBuilder
-    private var actionButtons: some View {
-        switch installer.state {
-        case .idle, .failed:
-            HStack(spacing: 6) {
-                Button(String(localized: "View release", bundle: _appLocalizedBundle)) {
-                    NSWorkspace.shared.open(update.url)
-                }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
-
-                if update.downloadURL != nil {
-                    Button(String(localized: "Install update", bundle: _appLocalizedBundle)) {
-                        Installer.shared.install(update)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.small)
-                }
-            }
-        case .blocked:
-            // Self-update can't run here; only offer the manual download path.
-            Button(String(localized: "View release", bundle: _appLocalizedBundle)) {
-                NSWorkspace.shared.open(update.url)
-            }
-            .buttonStyle(.bordered)
-            .controlSize(.small)
-        case .resolving, .downloading, .verifying, .installing:
-            ProgressView().controlSize(.small)
-        }
+        return snapshot.resistanceEstimate
     }
 }
 
@@ -585,8 +534,20 @@ struct PortCard: View {
     /// repeated drops observed while the cable stayed plugged in. `nil` when
     /// the session is clean. Owned by `ConnectionFaultTracker` upstream.
     var connectionDiagnostic: ConnectionDiagnostic? = nil
+    /// Live VBUS+ground loop-resistance estimate, attributed only when this is
+    /// the sole current-drawing port. Non-stable estimates remain progress,
+    /// never evidence for or against the cable.
+    var resistanceEstimate: CableResistanceEstimate? = nil
+    /// Advances once per live electrical sample and drives the pure
+    /// `SessionMonitor` even when the diagnostic values themselves stay the
+    /// same for several polls.
+    var qualitySampleTimestamp: Date? = nil
 
-    @State private var reportingCable: USBPDSOP?
+    @State private var cableTagRequest: CableTagRequest?
+    @State private var cableTestRequest: CableTestCaptureRequest?
+    @State private var sessionMonitor = SessionMonitor()
+    @State private var sessionVerdict: SessionMonitor.Verdict?
+    @ObservedObject private var savedCableStore = SavedCableStore.shared
 
     var summary: PortSummary {
         PortSummary(
@@ -670,11 +631,328 @@ struct PortCard: View {
     }
 
     private var cableEmarker: USBPDSOP? {
-        identities.first { $0.endpoint == .sopPrime || $0.endpoint == .sopDoublePrime }
+        USBPDSOP.preferredCableIdentity(in: identities)
     }
 
     private var cablePartner: USBPDSOP? {
         identities.first { $0.endpoint == .sop }
+    }
+
+    private var dataLinkDiagnostic: DataLinkDiagnostic? {
+        DataLinkDiagnostic(
+            port: port,
+            identities: identities,
+            devices: devices,
+            usb3Transports: usb3Transports,
+            cio: cioCapability,
+            thunderboltSwitches: thunderboltSwitches
+        )
+    }
+
+    private var chargingDiagnostic: ChargingDiagnostic? {
+        ChargingDiagnostic(
+            port: port,
+            sources: powerSources,
+            identities: identities,
+            adapter: adapter,
+            wattageSource: chargerWattageSource,
+            batteryFullyCharged: batteryFullyCharged,
+            batteryIsCharging: batteryIsCharging,
+            anotherPortActivelyCharging: anotherPortActivelyCharging
+        )
+    }
+
+    /// Resolve a permanent label without confusing the current device's link
+    /// speed with the cable's maximum. The e-marker claim wins when it is at
+    /// least as high as the observed connection; an observed higher rate wins
+    /// as a tested minimum. USB 2 links fall back to PortSummary because the
+    /// richer DataLinkDiagnostic intentionally starts at SuperSpeed.
+    private var cableTagSpeed: CableTagSpeed? {
+        let diagnostic = dataLinkDiagnostic
+        let advertised = diagnostic?.facts.cableEmarkerGbps
+            ?? cableEmarker?.cableVDO?.speed.maxGbps
+
+        let confirmedCandidates = [
+            diagnostic?.facts.cableControllerGbps,
+            diagnostic?.facts.activeGbps,
+            summary.linkSpeed?.gigabitsPerSecond,
+        ].compactMap { $0 }
+        let confirmed = confirmedCandidates.max()
+
+        return CableTagSpeed(advertisedGbps: advertised, confirmedGbps: confirmed)
+    }
+
+    /// Highest live PD contract on this port. This is a negotiated ceiling,
+    /// not proof that the cable continuously carried that wattage.
+    private var negotiatedWatts: Int? {
+        powerSources
+            .compactMap { source in
+                source.winning.map { Int((Double($0.maxPowerMW) / 1_000).rounded()) }
+            }
+            .max()
+    }
+
+    private var cableTrust: CableTrust? {
+        guard let cableEmarker else { return nil }
+        return CableTrust(
+            report: CableTrustReport(identity: cableEmarker, partner: cablePartner),
+            vendorRegistered: VendorDB.isRegistered(cableEmarker.vendorID),
+            dataLink: dataLinkDiagnostic,
+            negotiatedWatts: negotiatedWatts,
+            ratedWatts: cableEmarker.cableVDO?.maxWatts,
+            sessionVerdict: sessionVerdict
+        )
+    }
+
+    private var resistanceTier: CableResistanceEstimate.Tier? {
+        let ratedFiveA = cableEmarker?.cableVDO?.current == .fiveAmp
+            || powerSources.contains { ($0.winning?.maxCurrentMA ?? 0) > 3_000 }
+        return resistanceEstimate?.tier(ratedFiveA: ratedFiveA)
+    }
+
+    private var qualityAssessment: CableQualityAssessment {
+        CableQualityAssessment(
+            trust: cableTrust,
+            resistanceTier: resistanceTier,
+            connectionSeverity: connectionDiagnostic?.severity,
+            sessionVerdict: sessionVerdict
+        )
+    }
+
+    private var qualityFingerprint: String {
+        let cablePart = cableEmarker?.vdos
+            .map { String($0, radix: 16) }
+            .joined(separator: "-") ?? "unmarked"
+        return "\(port.portKey ?? port.serviceName)|\(cablePart)"
+    }
+
+    private func recordQualityObservation() {
+        guard isLive else {
+            sessionMonitor = SessionMonitor()
+            sessionVerdict = nil
+            return
+        }
+
+        let diagnostic = dataLinkDiagnostic
+        let observation = SessionMonitor.Observation(
+            fingerprint: qualityFingerprint,
+            dataDelivery: SessionMonitor.DataDelivery.from(
+                diagnostic?.bottleneck,
+                hasCableSpeedClaim: diagnostic?.facts.cableGbps != nil
+            ),
+            resistanceTier: resistanceTier,
+            overcurrentCount: port.overcurrentCount
+        )
+        var monitor = sessionMonitor
+        sessionVerdict = monitor.record(observation)
+        sessionMonitor = monitor
+    }
+
+    private var cableHardwareSignature: CableHardwareSignature? {
+        CableHardwareSignature(identity: cableEmarker)
+    }
+
+    /// A unique match is still only a suggestion for recording, but once the
+    /// user has named that physical record its short code is useful on the
+    /// printable tag. Ambiguous signatures intentionally print no code.
+    private var likelySavedCableShortCode: String? {
+        guard case .likely(let id) = savedCableStore.matches(for: cableHardwareSignature) else {
+            return nil
+        }
+        return savedCableStore.cable(id: id)?.shortCode
+    }
+
+    private var connectedDeviceContext: CableTestSession.DeviceContext? {
+        let named = dataLinkDiagnostic?.facts.deviceName
+        if let named,
+           !named.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+           !devices.contains(where: { $0.productName == named }) {
+            // Thunderbolt peers often have no matching USBDevice row. Preserve
+            // the diagnostic's actual endpoint name instead of borrowing the
+            // first unrelated USB sub-device behind a dock.
+            return CableTestSession.DeviceContext(name: named)
+        }
+        let device = named.flatMap { name in devices.first { $0.productName == name } } ?? devices.first
+        guard let device else { return nil }
+        return CableTestSession.DeviceContext(
+            name: device.productName ?? device.vendorName ?? "USB device",
+            vendorID: device.vendorID == 0 ? nil : Int(device.vendorID),
+            productID: device.productID == 0 ? nil : Int(device.productID)
+        )
+    }
+
+    private var chargerContext: CableTestSession.ChargerContext? {
+        guard chargingDiagnostic != nil || !powerSources.isEmpty else { return nil }
+        // AdapterInfo is system-wide. If another port owns the live charging
+        // contract, using it here would mislabel this port's standby charger.
+        let adapterForThisPort = anotherPortActivelyCharging ? nil : adapter
+        let parts = [adapterForThisPort?.manufacturer, adapterForThisPort?.name]
+            .compactMap { value -> String? in
+                guard let value = value?.trimmingCharacters(in: .whitespacesAndNewlines), !value.isEmpty else { return nil }
+                return value
+            }
+        let name = !parts.isEmpty
+            ? parts.joined(separator: " ")
+            : adapterForThisPort?.adapterDescription ?? "Connected charger"
+        return CableTestSession.ChargerContext(
+            name: name,
+            advertisedWatts: chargingDiagnostic?.chargerW ?? adapterForThisPort?.watts
+        )
+    }
+
+    private var testDataEvidence: CableTestSession.DataEvidence? {
+        guard let diagnostic = dataLinkDiagnostic else { return nil }
+        let outcome: CableTestSession.DataEvidence.Outcome
+        switch diagnostic.bottleneck {
+        case .fine:
+            outcome = diagnostic.facts.cableGbps == nil ? .inconclusive : .deliveredClaim
+        case .cableLimit:
+            // Reaching an honest lower cable rating confirms that rating; it is
+            // a capability constraint, not a quality failure.
+            outcome = .deliveredClaim
+        case .hostLimit:
+            outcome = .hostLimited
+        case .deviceLimit:
+            outcome = .deviceLimited
+        case .blockedBySecurity:
+            outcome = .securityBlocked
+        case .cableContradictsActive:
+            outcome = .signalContradiction
+        case .degraded:
+            // One slow poll is not enough to blame a cable. Persist a concrete
+            // below-claim result only after SessionMonitor corroborates it.
+            outcome = sessionVerdict == .notPerforming ? .belowClaim : .inconclusive
+        case .unknownCable:
+            outcome = .inconclusive
+        }
+        return CableTestSession.DataEvidence(
+            outcome: outcome,
+            hostGbps: diagnostic.facts.hostGbps,
+            cableAdvertisedGbps: diagnostic.facts.cableEmarkerGbps,
+            cableConfirmedGbps: diagnostic.facts.cableControllerGbps ?? diagnostic.facts.activeGbps,
+            deviceGbps: diagnostic.facts.deviceGbps,
+            activeGbps: diagnostic.facts.activeGbps,
+            summary: diagnostic.summary
+        )
+    }
+
+    private var testPowerEvidence: CableTestSession.PowerEvidence? {
+        guard let diagnostic = chargingDiagnostic else {
+            guard negotiatedWatts != nil else { return nil }
+            return CableTestSession.PowerEvidence(
+                outcome: .inconclusive,
+                cableRatedWatts: cableEmarker?.cableVDO?.maxWatts,
+                negotiatedCeilingWatts: negotiatedWatts,
+                summary: negotiatedWatts.map { "Negotiated up to \($0)W" } ?? "Power negotiation observed"
+            )
+        }
+        let outcome: CableTestSession.PowerEvidence.Outcome
+        switch diagnostic.bottleneck {
+        case .cableLimit:
+            outcome = .cableRatingLimit
+        case .fine:
+            if let rated = diagnostic.cableW, let negotiatedWatts, negotiatedWatts >= rated {
+                outcome = .deliveredRating
+            } else {
+                outcome = .hostLimited
+            }
+        case .macLimit:
+            outcome = .hostLimited
+        case .chargerLimit, .noCharger:
+            outcome = .chargerLimited
+        case .standbyCharger:
+            outcome = .standby
+        }
+        return CableTestSession.PowerEvidence(
+            outcome: outcome,
+            cableRatedWatts: diagnostic.cableW,
+            chargerAdvertisedWatts: diagnostic.chargerW,
+            negotiatedCeilingWatts: negotiatedWatts,
+            summary: diagnostic.summary
+        )
+    }
+
+    private var testResistanceEvidence: CableTestSession.ResistanceEvidence? {
+        guard let estimate = resistanceEstimate,
+              estimate.status == .stable,
+              let tier = resistanceTier else { return nil }
+        let storedTier: CableTestSession.ResistanceEvidence.Tier
+        switch tier {
+        case .good: storedTier = .good
+        case .marginal: storedTier = .marginal
+        case .high: storedTier = .high
+        }
+        return CableTestSession.ResistanceEvidence(
+            milliohms: estimate.milliohms,
+            sampleCount: estimate.sampleCount,
+            rSquared: estimate.rSquared,
+            tier: storedTier
+        )
+    }
+
+    private var testStabilityEvidence: CableTestSession.StabilityEvidence {
+        let verdict: CableTestSession.StabilityEvidence.Verdict
+        switch sessionVerdict {
+        case .some(.performing): verdict = .performing
+        case .some(.caution): verdict = .caution
+        case .some(.notPerforming): verdict = .notPerforming
+        case nil: verdict = .notObserved
+        }
+        var drops = 0
+        var overcurrents = sessionMonitor.overcurrentEventCount
+        if let connectionDiagnostic {
+            switch connectionDiagnostic.fault {
+            case .repeatedDrops(let count): drops = count
+            case .overcurrent(let count): overcurrents = max(overcurrents, count)
+            }
+        }
+        return CableTestSession.StabilityEvidence(
+            verdict: verdict,
+            observationCount: sessionMonitor.observationCount,
+            repeatedDropCount: drops,
+            overcurrentEventCount: overcurrents
+        )
+    }
+
+    private var testQualityOutcome: CableTestSession.QualityOutcome {
+        switch qualityAssessment.status {
+        case .verified: return .verified
+        case .notFullyTested: return .notFullyTested
+        case .caution: return .caution
+        case .needsAttention: return .needsAttention
+        }
+    }
+
+    private func makeCableTestRequest() -> CableTestCaptureRequest {
+        let hostModel = DarwinSystemInfo.fetchMacModel()
+        let portLabel = port.portDescription ?? port.serviceName
+        let device = connectedDeviceContext
+        let charger = chargerContext
+        let setup = [hostModel, portLabel, device?.name, charger?.name]
+            .compactMap { $0 }
+            .joined(separator: " · ")
+        let displays = displayPorts.compactMap { state in
+            DisplayDiagnostic(dp: state, cable: cableEmarker).map {
+                CableTestSession.DisplayEvidence(summary: $0.summary)
+            }
+        }
+        let session = CableTestSession(
+            setupName: setup,
+            host: .init(
+                model: hostModel,
+                operatingSystem: ProcessInfo.processInfo.operatingSystemVersionString,
+                portLabel: portLabel
+            ),
+            device: device,
+            charger: charger,
+            data: testDataEvidence,
+            power: testPowerEvidence,
+            resistance: testResistanceEvidence,
+            stability: testStabilityEvidence,
+            quality: testQualityOutcome,
+            displays: displays
+        )
+        return CableTestCaptureRequest(signature: cableHardwareSignature, session: session)
     }
 
     var body: some View {
@@ -720,19 +998,12 @@ struct PortCard: View {
                     .padding(.leading, 48)
             }
 
-            if let diag = ChargingDiagnostic(port: port, sources: powerSources, identities: identities, wattageSource: chargerWattageSource, batteryFullyCharged: batteryFullyCharged, batteryIsCharging: batteryIsCharging, anotherPortActivelyCharging: anotherPortActivelyCharging) {
+            if let diag = chargingDiagnostic {
                 DiagnosticBanner(diagnostic: diag)
                     .padding(.leading, 48)
             }
 
-            if let dataDiag = DataLinkDiagnostic(
-                port: port,
-                identities: identities,
-                devices: devices,
-                usb3Transports: usb3Transports,
-                cio: cioCapability,
-                thunderboltSwitches: thunderboltSwitches
-            ) {
+            if let dataDiag = dataLinkDiagnostic {
                 DataLinkBanner(diagnostic: dataDiag)
                     .padding(.leading, 48)
             }
@@ -746,6 +1017,23 @@ struct PortCard: View {
                     DisplayBanner(diagnostic: displayDiag)
                         .padding(.leading, 48)
                 }
+            }
+
+            if isLive {
+                CableQualityCard(
+                    assessment: qualityAssessment,
+                    trust: cableTrust,
+                    identity: cableEmarker,
+                    dataLink: dataLinkDiagnostic,
+                    ratedWatts: cableEmarker?.cableVDO?.maxWatts,
+                    negotiatedWatts: negotiatedWatts,
+                    resistanceEstimate: resistanceEstimate,
+                    resistanceTier: resistanceTier,
+                    connectionDiagnostic: connectionDiagnostic,
+                    sessionVerdict: sessionVerdict,
+                    cioCapability: cioCapability
+                )
+                .padding(.leading, 48)
             }
 
             // Trust signals sit with the other top-of-card callouts (charging,
@@ -817,19 +1105,40 @@ struct PortCard: View {
                     .padding(.top, 4)
             }
 
-            // Trust card is rendered up with the callouts above; only the
-            // report action stays at the bottom of the card.
-            if let cable = cableEmarker {
+            // Local actions work with live evidence; printable tags can also
+            // use an e-marker rating or an observed link speed.
+            if isLive || cableTagSpeed != nil {
                 HStack {
                     Spacer()
-                    Button {
-                        reportingCable = cable
-                    } label: {
-                        Label(String(localized: "Report this cable", bundle: _appLocalizedBundle), systemImage: "exclamationmark.bubble")
+                    if isLive {
+                        Button {
+                            cableTestRequest = makeCableTestRequest()
+                        } label: {
+                            Label {
+                                Text(verbatim: recordTestButtonTitle)
+                            } icon: {
+                                Image(systemName: "square.and.arrow.down")
+                            }
                             .scaledFont(.caption)
+                        }
+                        .buttonStyle(.borderless)
+                        .help("Save this cable and record the current setup evidence locally")
                     }
-                    .buttonStyle(.borderless)
-                    .help(String(localized: "File a GitHub issue with this cable's e-marker fingerprint", bundle: _appLocalizedBundle))
+                    if let speed = cableTagSpeed {
+                        Button {
+                            let label = likelySavedCableShortCode.map { "\(speed.plateLabel) \($0)" }
+                            cableTagRequest = CableTagRequest(speed: speed, label: label)
+                        } label: {
+                            Label {
+                                Text(verbatim: "Make printable tag")
+                            } icon: {
+                                Image(systemName: "tag")
+                            }
+                            .scaledFont(.caption)
+                        }
+                        .buttonStyle(.borderless)
+                        .help("Create a local FreeCAD cable tag with a string hole")
+                    }
                 }
                 .padding(.leading, 48)
             }
@@ -847,15 +1156,40 @@ struct PortCard: View {
         }
         .padding(14)
         .background(.quaternary.opacity(0.4), in: RoundedRectangle(cornerRadius: 10))
-        .sheet(item: $reportingCable) { cable in
-            // Wrapped so the sheet's own window picks up the opacity slider too
-            // (sheets are separate child windows, not covered by the parent's
-            // ScaledHost).
+        .sheet(item: $cableTagRequest) { request in
             ScaledHost {
-                CableReportSheet(cableIdentity: cable, cioCapability: cioCapability) {
-                    reportingCable = nil
+                CableTagSheet(speed: request.speed, label: request.label) {
+                    cableTagRequest = nil
                 }
             }
+        }
+        .sheet(item: $cableTestRequest) { request in
+            ScaledHost {
+                CableTestCaptureSheet(request: request) {
+                    cableTestRequest = nil
+                }
+            }
+        }
+        .onChange(of: qualitySampleTimestamp, initial: true) { _, timestamp in
+            guard timestamp != nil else { return }
+            recordQualityObservation()
+        }
+        .onChange(of: isLive) { _, live in
+            if live {
+                recordQualityObservation()
+            } else {
+                sessionMonitor = SessionMonitor()
+                sessionVerdict = nil
+            }
+        }
+    }
+
+    private var recordTestButtonTitle: String {
+        switch savedCableStore.matches(for: cableHardwareSignature) {
+        case .likely:
+            return "Record test"
+        case .unavailable, .none, .ambiguous:
+            return "Save cable test"
         }
     }
 

@@ -11,27 +11,16 @@
 "Cancel" = "キャンセル";
 "Charger connected" = "充電器接続";
 "Charger disconnected" = "充電器切断";
-"Check for Updates…" = "アップデートを確認…";
 "Connected devices" = "接続デバイス";
 "Connected: %@" = "接続中: %@";
 "Connection" = "接続";
 "Display" = "ディスプレイ";
 "Desktop Mac: charger identity (FedDetails) is not available." = "デスクトップMac: 充電器のID（FedDetails）は利用できません。";
 "Done" = "完了";
-"Downloading…" = "ダウンロード中…";
-"Newer version found, installing it…" = "新しいバージョンが見つかりました。インストールしています…";
-"Checking for the latest version…" = "最新バージョンを確認しています…";
-"File a GitHub issue with this cable's e-marker fingerprint" = "このケーブルのe-markerフィンガープリントでGitHub issueを作成";
 "Font size" = "フォントサイズ";
 "Opacity" = "不透明度";
-"Helps the maintainer reproduce charger / cable behavior tied to specific hardware." = "開発者が特定のハードウェアに関連する充電器/ケーブルの動作を再現する際に役立ちます。";
 "Hide empty ports" = "空きポートを非表示";
 "Host (%@)" = "ホスト (%@)";
-"Include Mac model and macOS version" = "Macのモデルとmacosバージョンを含める";
-"Install failed: %@" = "インストール失敗: %@";
-"This account can't update apps in this location. Download the new version from whatcable.uk, or update with Homebrew." = "このアカウントではこの場所のアプリを更新できません。whatcable.uk から新しいバージョンをダウンロードするか、Homebrew で更新してください。";
-"Install update" = "アップデートをインストール";
-"Installing, WhatCable will relaunch" = "インストール中、WhatCableを再起動します";
 "Keep window open" = "ウィンドウを開いたままにする";
 "Language" = "言語";
 "Launch at login" = "ログイン時に起動";
@@ -49,18 +38,13 @@
 "Nothing connected" = "未接続";
 "Notifications" = "通知";
 "Notify on cable changes" = "ケーブル変更時に通知";
-"Notify on app updates" = "アプリ更新時に通知";
-"Open in GitHub" = "GitHubで開く";
-"Opens a pre-filled GitHub issue in your browser. Nothing is sent until you submit there." = "入力済みのGitHub issueをブラウザで開きます。送信するまで何も送られません。";
 "Optical" = "光学";
 "PD source" = "PD電源";
 "Plug events" = "接続イベント";
-"Preview of what will be included:" = "共有される内容のプレビュー:";
 "Provisioned" = "プロビジョニング済み";
 "Quit" = "終了";
 "Quit %@" = "%@を終了";
 "Refresh" = "更新";
-"Report this cable" = "このケーブルを報告";
 "Runs as a regular Dock app with a window." = "通常のDockアプリとしてウィンドウ付きで動作します。";
 "System Default" = "システムデフォルト";
 "Settings" = "設定";
@@ -76,31 +60,15 @@
 "USB device" = "USBデバイス";
 "USB device disconnected" = "USBデバイス切断";
 "Unknown" = "不明";
-"Verifying signature…" = "署名を検証中…";
-"View release" = "リリースを表示";
-"What gets shared?" = "何が共有されますか？";
-"WhatCable %@ is available" = "WhatCable %@が利用可能です";
 "WhatCable on GitHub" = "GitHubのWhatCable";
 "Yes" = "はい";
-"You're on %@" = "現在のバージョン: %@";
 "%lld USB devices" = "%lld台のUSBデバイス";
 "active" = "アクティブ";
 "no active link" = "アクティブなリンクなし";
 
 
-/* Test Kit / Contribute Diagnostic Data consent + notifications (previously missing keys) */
 "%lld devices removed" = "%lld台のデバイスを削除しました";
-"COMMUNITY" = "コミュニティ";
-"Contribute Diagnostic Data" = "診断データを提供";
-"Contribute Diagnostic Data…" = "診断データを提供…";
-"Privacy" = "プライバシー";
 "Pro" = "Pro";
-"Proceed" = "続行";
-"Raw IOKit registry properties for each USB-C port, the model and capabilities of any connected display (its EDID, with the serial number removed), your macOS version, and chip type. This is the same data visible in System Information." = "各USB-Cポートの生のIOKitレジストリプロパティ、接続されているディスプレイのモデルと機能（そのEDID、シリアル番号は削除済み）、macOSのバージョン、チップの種類。これらは「システム情報」に表示されるものと同じデータです。";
-"What happens" = "何が行われるか";
-"What is collected" = "収集される情報";
-"WhatCable runs %lld IOKit probes that read raw USB-C and Thunderbolt data from your Mac's port controller registers. The results are sent to a secure server to help improve cable and port detection." = "WhatCableは%lld個のIOKitプローブを実行し、Macのポートコントローラーレジスタから生のUSB-CおよびThunderboltデータを読み取ります。結果はケーブルとポートの検出を改善するため、安全なサーバーに送信されます。";
-"Your machine's hardware UUID is hashed with SHA-256 before sending. No names, accounts, serial numbers, or personal data are collected or stored." = "お使いのマシンのハードウェアUUIDは送信前にSHA-256でハッシュ化されます。氏名、アカウント、シリアル番号、個人データは収集も保存もされません。";
 
 /* Negotiation diagnostics + Pro UX (PR #55). English; non-English to be refined by the community translation flow. */
 "Back" = "戻る";

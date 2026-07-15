@@ -11,27 +11,16 @@
 "Cancel" = "Avbryt";
 "Charger connected" = "Lader tilkoblet";
 "Charger disconnected" = "Lader frakoblet";
-"Check for Updates…" = "Se etter oppdateringer…";
 "Connected devices" = "Tilkoblede enheter";
 "Connected: %@" = "Tilkoblet: %@";
 "Connection" = "Tilkobling";
 "Display" = "Skjerm";
 "Desktop Mac: charger identity (FedDetails) is not available." = "Stasjonær Mac: laderidentitet (FedDetails) er ikke tilgjengelig.";
 "Done" = "Ferdig";
-"Downloading…" = "Laster ned…";
-"Newer version found, installing it…" = "Nyere versjon funnet, installerer…";
-"Checking for the latest version…" = "Ser etter nyeste versjon…";
-"File a GitHub issue with this cable's e-marker fingerprint" = "Opprett et GitHub-issue med denne kabelens e-marker-fingeravtrykk";
 "Font size" = "Skriftstørrelse";
 "Opacity" = "Tetthet";
-"Helps the maintainer reproduce charger / cable behavior tied to specific hardware." = "Hjelper utvikleren med å reprodusere lader-/kabeloppførsel knyttet til spesifikk maskinvare.";
 "Hide empty ports" = "Skjul tomme porter";
 "Host (%@)" = "Vert (%@)";
-"Include Mac model and macOS version" = "Inkluder Mac-modell og macOS-versjon";
-"Install failed: %@" = "Installasjon mislyktes: %@";
-"This account can't update apps in this location. Download the new version from whatcable.uk, or update with Homebrew." = "Denne kontoen kan ikke oppdatere apper på dette stedet. Last ned den nye versjonen fra whatcable.uk, eller oppdater med Homebrew.";
-"Install update" = "Installer oppdatering";
-"Installing, WhatCable will relaunch" = "Installerer, WhatCable vil starte på nytt";
 "Keep window open" = "Hold vinduet åpent";
 "Language" = "Språk";
 "Launch at login" = "Start ved innlogging";
@@ -49,18 +38,13 @@
 "Nothing connected" = "Ingenting tilkoblet";
 "Notifications" = "Varsler";
 "Notify on cable changes" = "Varsle ved kabelendringer";
-"Notify on app updates" = "Varsle ved appoppdateringer";
-"Open in GitHub" = "Åpne i GitHub";
-"Opens a pre-filled GitHub issue in your browser. Nothing is sent until you submit there." = "Åpner et forhåndsutfylt GitHub-issue i nettleseren din. Ingenting sendes før du sender det inn der.";
 "Optical" = "Optisk";
 "PD source" = "PD-kilde";
 "Plug events" = "Tilkoblingshendelser";
-"Preview of what will be included:" = "Forhåndsvisning av hva som inkluderes:";
 "Provisioned" = "Klargjort";
 "Quit" = "Avslutt";
 "Quit %@" = "Avslutt %@";
 "Refresh" = "Oppdater";
-"Report this cable" = "Rapporter denne kabelen";
 "Runs as a regular Dock app with a window." = "Kjører som en vanlig Dock-app med vindu.";
 "System Default" = "Systemstandard";
 "Settings" = "Innstillinger";
@@ -76,31 +60,15 @@
 "USB device" = "USB-enhet";
 "USB device disconnected" = "USB-enhet frakoblet";
 "Unknown" = "Ukjent";
-"Verifying signature…" = "Verifiserer signatur…";
-"View release" = "Vis utgivelse";
-"What gets shared?" = "Hva deles?";
-"WhatCable %@ is available" = "WhatCable %@ er tilgjengelig";
 "WhatCable on GitHub" = "WhatCable på GitHub";
 "Yes" = "Ja";
-"You're on %@" = "Du bruker %@";
 "%lld USB devices" = "%lld USB-enheter";
 "active" = "aktiv";
 "no active link" = "ingen aktiv forbindelse";
 
 
-/* Test Kit / Contribute Diagnostic Data consent + notifications (previously missing keys) */
 "%lld devices removed" = "%lld enheter fjernet";
-"COMMUNITY" = "FELLESSKAP";
-"Contribute Diagnostic Data" = "Bidra med diagnostikkdata";
-"Contribute Diagnostic Data…" = "Bidra med diagnostikkdata…";
-"Privacy" = "Personvern";
 "Pro" = "Pro";
-"Proceed" = "Fortsett";
-"Raw IOKit registry properties for each USB-C port, the model and capabilities of any connected display (its EDID, with the serial number removed), your macOS version, and chip type. This is the same data visible in System Information." = "Rå IOKit-registeregenskaper for hver USB-C-port, modellen og egenskapene til en tilkoblet skjerm (EDID-en, med serienummeret fjernet), macOS-versjonen din og brikketypen. Dette er de samme dataene som vises i Systeminformasjon.";
-"What happens" = "Hva som skjer";
-"What is collected" = "Hva som samles inn";
-"WhatCable runs %lld IOKit probes that read raw USB-C and Thunderbolt data from your Mac's port controller registers. The results are sent to a secure server to help improve cable and port detection." = "WhatCable kjører %lld IOKit-prober som leser rå USB-C- og Thunderbolt-data fra portkontrollerregistrene på Macen din. Resultatene sendes til en sikker server for å bidra til bedre gjenkjenning av kabler og porter.";
-"Your machine's hardware UUID is hashed with SHA-256 before sending. No names, accounts, serial numbers, or personal data are collected or stored." = "Maskinens hardware-UUID hashes med SHA-256 før sending. Ingen navn, kontoer, serienumre eller personopplysninger samles inn eller lagres.";
 
 /* Negotiation diagnostics + Pro UX (PR #55). English; non-English to be refined by the community translation flow. */
 "Back" = "Tilbake";

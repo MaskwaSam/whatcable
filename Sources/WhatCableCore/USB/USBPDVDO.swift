@@ -291,7 +291,7 @@ public enum PDVDO {
         // routinely. We intentionally don't warn on `00` because the
         // false-positive rate would be high, and we lack calibration
         // data showing it correlating with counterfeits. Revisit if
-        // future cable reports show otherwise.
+        // future curated corpus evidence shows otherwise.
         // Cable Latency field. 0000 is "Invalid" for both cable types.
         // Passive cables also treat 1001..1111 as Invalid. Active cables
         // accept 1001 (~1000 ns optical) and 1010 (~2000 ns optical),

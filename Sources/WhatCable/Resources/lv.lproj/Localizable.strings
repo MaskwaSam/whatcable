@@ -11,27 +11,16 @@
 "Cancel" = "Atcelt";
 "Charger connected" = "Lādētājs pievienots";
 "Charger disconnected" = "Lādētājs atvienots";
-"Check for Updates…" = "Pārbaudīt atjauninājumus…";
 "Connected devices" = "Pievienotās ierīces";
 "Connected: %@" = "Pievienots: %@";
 "Connection" = "Savienojums";
 "Display" = "Displejs";
 "Desktop Mac: charger identity (FedDetails) is not available." = "Galda Mac: lādētāja identitāte (FedDetails) nav pieejama.";
 "Done" = "Gatavs";
-"Downloading…" = "Lejupielādē…";
-"Newer version found, installing it…" = "Atrasta jaunāka versija, notiek instalēšana…";
-"Checking for the latest version…" = "Meklē jaunāko versiju…";
-"File a GitHub issue with this cable's e-marker fingerprint" = "Izveidot GitHub problēmu ar šī kabeļa e-marķiera pirksta nospiedumu";
 "Font size" = "Fonta izmērs";
 "Opacity" = "Necaurspīdīgums";
-"Helps the maintainer reproduce charger / cable behavior tied to specific hardware." = "Palīdz uzturētājam reproducēt lādētāja / kabeļa uzvedību, kas saistīta ar konkrētu aparatūru.";
 "Hide empty ports" = "Slēpt tukšos portus";
 "Host (%@)" = "Resursdators (%@)";
-"Include Mac model and macOS version" = "Iekļaut Mac modeli un macOS versiju";
-"Install failed: %@" = "Instalācija neizdevās: %@";
-"This account can't update apps in this location. Download the new version from whatcable.uk, or update with Homebrew." = "Šis konts nevar atjaunināt lietotnes šajā vietā. Lejupielādējiet jauno versiju no whatcable.uk vai atjauniniet ar Homebrew.";
-"Install update" = "Instalēt atjauninājumu";
-"Installing, WhatCable will relaunch" = "Instalē, WhatCable tiks palaists no jauna";
 "Keep window open" = "Turēt logu atvērtu";
 "Language" = "Valoda";
 "Launch at login" = "Palaist piesakoties";
@@ -49,18 +38,13 @@
 "Nothing connected" = "Nekas nav pievienots";
 "Notifications" = "Paziņojumi";
 "Notify on cable changes" = "Ziņot par kabeļa izmaiņām";
-"Notify on app updates" = "Ziņot par lietotnes atjauninājumiem";
-"Open in GitHub" = "Atvērt GitHub";
-"Opens a pre-filled GitHub issue in your browser. Nothing is sent until you submit there." = "Atver iepriekš aizpildītu GitHub problēmu jūsu pārlūkā. Nekas netiek nosūtīts, kamēr jūs to neiesniedzat.";
 "Optical" = "Optisks";
 "PD source" = "PD avots";
 "Plug events" = "Pievienošanas notikumi";
-"Preview of what will be included:" = "Priekšskatījums tam, kas tiks iekļauts:";
 "Provisioned" = "Nodrošināts";
 "Quit" = "Iziet";
 "Quit %@" = "Iziet %@";
 "Refresh" = "Atsvaidzināt";
-"Report this cable" = "Ziņot par šo kabeli";
 "Runs as a regular Dock app with a window." = "Darbojas kā parasta Dock lietotne ar logu.";
 "System Default" = "Sistēmas noklusējums";
 "Settings" = "Iestatījumi";
@@ -76,30 +60,14 @@
 "USB device" = "USB ierīce";
 "USB device disconnected" = "USB ierīce atvienota";
 "Unknown" = "Nezināms";
-"Verifying signature…" = "Pārbauda parakstu…";
-"View release" = "Skatīt laidienu";
-"What gets shared?" = "Kas tiek kopīgots?";
-"WhatCable %@ is available" = "WhatCable %@ ir pieejams";
 "WhatCable on GitHub" = "WhatCable GitHub";
 "Yes" = "Jā";
-"You're on %@" = "Jūs izmantojat %@";
 "%lld USB devices" = "%lld USB ierīces";
 "active" = "aktīvs";
 "no active link" = "nav aktīva savienojuma";
 
-/* Test Kit / Contribute Diagnostic Data consent + notifications (previously missing keys) */
 "%lld devices removed" = "%lld ierīces noņemtas";
-"COMMUNITY" = "KOPIENA";
-"Contribute Diagnostic Data" = "Sniegt diagnostikas datus";
-"Contribute Diagnostic Data…" = "Sniegt diagnostikas datus…";
-"Privacy" = "Privātums";
 "Pro" = "Pro";
-"Proceed" = "Turpināt";
-"Raw IOKit registry properties for each USB-C port, the model and capabilities of any connected display (its EDID, with the serial number removed), your macOS version, and chip type. This is the same data visible in System Information." = "Neapstrādātas IOKit reģistra īpašības katram USB-C portam, jebkura pievienota displeja modelis un iespējas (tā EDID ar noņemtu sērijas numuru), jūsu macOS versija un mikroshēmas veids. Šie ir tie paši dati, kas redzami Sistēmas informācijā.";
-"What happens" = "Kas notiek";
-"What is collected" = "Kas tiek ievākts";
-"WhatCable runs %lld IOKit probes that read raw USB-C and Thunderbolt data from your Mac's port controller registers. The results are sent to a secure server to help improve cable and port detection." = "WhatCable veic %lld IOKit zondējumus, kas nolasa neapstrādātus USB-C un Thunderbolt datus no jūsu Mac porta kontrollera reģistriem. Rezultāti tiek nosūtīti uz drošu serveri, lai palīdzētu uzlabot kabeļu un portu noteikšanu.";
-"Your machine's hardware UUID is hashed with SHA-256 before sending. No names, accounts, serial numbers, or personal data are collected or stored." = "Jūsu iekārtas aparatūras UUID tiek jaukts ar SHA-256 pirms nosūtīšanas. Netiek ievākti vai glabāti vārdi, konti, sērijas numuri vai personas dati.";
 
 /* Negotiation diagnostics + Pro UX (PR #55) */
 "Back" = "Atpakaļ";

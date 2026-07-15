@@ -30,4 +30,17 @@ public struct LinkSpeed: Codable, Equatable, Sendable, Hashable {
         self.tier = tier
         self.badge = badge
     }
+
+    /// Numeric form of the negotiated tier. A physical cable tag may use this
+    /// only as a tested minimum, never as the cable's advertised maximum.
+    public var gigabitsPerSecond: Double {
+        switch tier {
+        case .usb2: return 0.48
+        case .usb5g: return 5
+        case .usb10g: return 10
+        case .usb20g: return 20
+        case .tb40: return 40
+        case .tb80: return 80
+        }
+    }
 }

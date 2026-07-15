@@ -283,11 +283,7 @@ extension PortSummary {
         // Prefer a populated cable identity: with both SOP' and SOP'' present,
         // one can carry the VDOs while the other is empty, so a plain
         // first(where:) could pick the empty one and wrongly read "not read".
-        let cableEmarker = identities.first(where: {
-            ($0.endpoint == .sopPrime || $0.endpoint == .sopDoublePrime) && !$0.vdos.isEmpty
-        }) ?? identities.first(where: {
-            $0.endpoint == .sopPrime || $0.endpoint == .sopDoublePrime
-        })
+        let cableEmarker = USBPDSOP.preferredCableIdentity(in: identities)
         let emarkerRead = cableEmarker.map { !$0.vdos.isEmpty } ?? false
 
         if hasEmarker {

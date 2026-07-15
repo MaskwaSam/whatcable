@@ -229,8 +229,7 @@ extension DataLinkDiagnostic {
         let cioGbps = Self.cioCableGbps(cio?.negotiatedLinkSpeed)
 
         // Cable's claimed speed from its e-marker (SOP' / SOP'').
-        let cableIdentity = identities
-            .first(where: { $0.endpoint == .sopPrime || $0.endpoint == .sopDoublePrime })
+        let cableIdentity = USBPDSOP.preferredCableIdentity(in: identities)
         var emarkerGbps = cableIdentity?.cableVDO?.speed.maxGbps
         // PD spec-revision ambiguity: the e-marker encoding "Gen3" means
         // 20 Gbps under PD 3.0 but 40 Gbps under PD 3.1, and the revision

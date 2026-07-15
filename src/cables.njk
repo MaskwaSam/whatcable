@@ -2,7 +2,7 @@
 permalink: /cables.html
 layout: base.njk
 documentTitle: "USB-C Cable Database: E-Marker Fingerprints | WhatCable"
-description: "A growing database of USB-C cables with real e-marker fingerprints reported by WhatCable users. Search by brand, vendor, speed, or VID to identify what your cable actually is."
+description: "A reference database of USB-C cables with real e-marker fingerprints from historical community reports and test-kit research. Search by brand, vendor, speed, or VID."
 ogImage: "https://www.whatcable.uk/screenshot.webp"
 extraHead: |
   <style>
@@ -82,7 +82,7 @@ extraHead: |
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "WhatCable cable fingerprint database",
-  "description": "Crowd-sourced USB-C cable e-marker fingerprints reported via WhatCable. Each entry records the cable's USB-IF VID/PID, cable VDO bitfield, advertised speed, power rating, and a link to the original report.",
+  "description": "USB-C cable e-marker fingerprints assembled from historical community reports and test-kit research. Each entry records the cable's USB-IF VID/PID, cable VDO bitfield, advertised speed, power rating, and its source.",
   "url": "https://www.whatcable.uk/cables",
   "dateModified": {{ cabledb.updated | isoDate | dump | safe }},
   "keywords": [
@@ -158,22 +158,21 @@ extraHead: |
       </div>
     </noscript>
 
-    <h2>Add your cable</h2>
-    <p>Every report makes the database more useful. Here's how:</p>
-    <ol class="patterns">
-      <li><strong>Install WhatCable</strong> (free, open source). Download from <a href="/">the homepage</a> or via Homebrew.</li>
-      <li><strong>Plug in a cable</strong> and open the menu bar popover.</li>
-      <li><strong>Click "Report this cable".</strong> WhatCable opens a pre-filled GitHub issue with the e-marker fields. Review it and submit.</li>
-    </ol>
+    <h2>About this reference data</h2>
     <p>
-      Reports land at
-      <a href="https://github.com/darrylmorley/whatcable/issues?q=label%3Acable-report">the cable-report tracker</a>.
-      Once triaged, they appear here within a day or two.
+      This table preserves the project's existing cable corpus, including
+      historical community reports and test-kit research. The local app no
+      longer has a cable-report action or upload workflow. Saved cable tests
+      stay in a local JSON file and are never added to this database.
+    </p>
+    <p>
+      The source links in the table and the historical report tracker open
+      GitHub in your browser only when you choose them.
     </p>
 
     <div class="cables-cta">
       <a href="/" class="button primary">Download WhatCable</a>
-      <a href="https://github.com/darrylmorley/whatcable/issues?q=label%3Acable-report" class="button secondary">Browse all reports on GitHub</a>
+      <a href="https://github.com/darrylmorley/whatcable/issues?q=label%3Acable-report" class="button secondary">Browse historical reports on GitHub</a>
     </div>
   </div>
 </main>

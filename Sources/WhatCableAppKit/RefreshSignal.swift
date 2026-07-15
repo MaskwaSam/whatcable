@@ -10,7 +10,10 @@ public final class RefreshSignal: ObservableObject {
     @Published public var tick: Int = 0
     @Published public var optionHeld: Bool = false
     @Published public var showSettings: Bool = false
-    @Published public var showTestKitConsent: Bool = false
+    /// Shows the built-in, local saved-cable library in the main surface.
+    /// Kept here beside Settings so menu commands and the status-item menu can
+    /// navigate without reaching into the app's SwiftUI view hierarchy.
+    @Published public var showSavedCables: Bool = false
 
     /// When set, `ContentView` shows the named Pro screen in place of the
     /// main content (a drill-down, like Settings), instead of opening a

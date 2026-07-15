@@ -82,9 +82,7 @@ extension ChargingDiagnostic {
             return nil
         }
 
-        let cableMaxW: Int? = identities
-            .first(where: { $0.endpoint == .sopPrime || $0.endpoint == .sopDoublePrime })?
-            .cableVDO?.maxWatts
+        let cableMaxW = USBPDSOP.preferredCableIdentity(in: identities)?.cableVDO?.maxWatts
 
         self.chargerW = chargerMaxW > 0 ? chargerMaxW : nil
         self.cableW = cableMaxW

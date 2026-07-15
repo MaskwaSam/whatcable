@@ -11,27 +11,16 @@
 "Cancel" = "Չեղարկել";
 "Charger connected" = "Լիցքավորիչը միացված է";
 "Charger disconnected" = "Լիցքավորիչը անջատված է";
-"Check for Updates…" = "Ստուգել թարմացումները…";
 "Connected devices" = "Միացված սարքեր";
 "Connected: %@" = "Միացված է՝ %@";
 "Connection" = "Կապ";
 "Desktop Mac: charger identity (FedDetails) is not available." = "Աշխատասեղանային Mac. լիցքավորիչի ինքնությունը (FedDetails) հասանելի չէ:";
 "Display" = "Էկրան";
 "Done" = "Կատարված է";
-"Downloading…" = "Ներբեռնվում է";
-"Newer version found, installing it…" = "Հայտնաբերվեց նոր տարբերակ, տեղադրվում է…";
-"Checking for the latest version…" = "Ստուգվում է վերջին տարբերակը…";
-"File a GitHub issue with this cable's e-marker fingerprint" = "Ստեղծել GitHub issue այս կաբելի e-marker մատնահետքով";
 "Font size" = "Տառատեսակի չափը";
 "Opacity" = "Անթափանցելիություն";
-"Helps the maintainer reproduce charger / cable behavior tied to specific hardware." = "Օգնում է մշակողին վերարտադրել լիցքավորիչի/կաբելի վարքագիծը՝ կապված կոնկրետ սարքակազմի հետ:";
 "Hide empty ports" = "Թաքցնել դատարկ պորտերը";
 "Host (%@)" = "Հոսթ (%@)";
-"Include Mac model and macOS version" = "Ներառել Mac-ի մոդելը և macOS-ի տարբերակը";
-"Install failed: %@" = "Տեղադրումը ձախողվեց՝ %@";
-"This account can't update apps in this location. Download the new version from whatcable.uk, or update with Homebrew." = "Այս հաշիվը չի կարող թարմացնել հավելվածներն այս տեղում։ Ներբեռնեք նոր տարբերակը whatcable.uk-ից կամ թարմացրեք Homebrew-ով։";
-"Install update" = "Տեղադրել թարմացումը";
-"Installing, WhatCable will relaunch" = "Տեղադրվում է. WhatCable-ը կվերագործարկվի";
 "Keep window open" = "Պատուհանը բաց թողնել";
 "Language" = "Լեզու";
 "Launch at login" = "Գործարկել համակարգ մուտք գործելիս";
@@ -49,18 +38,13 @@
 "Nothing connected" = "Ոչինչ միացված չէ";
 "Notifications" = "Ծանուցումներ";
 "Notify on cable changes" = "Ծանուցել կաբելի փոփոխությունների մասին";
-"Notify on app updates" = "Ծանուցել հավելվածի թարմացումների մասին";
-"Open in GitHub" = "Բացել GitHub-ում";
-"Opens a pre-filled GitHub issue in your browser. Nothing is sent until you submit there." = "Ձեր բրաուզերում կբացվի նախապես լրացված GitHub issue: Ոչինչ չի ուղարկվի, մինչև դուք չհաստատեք այնտեղ:";
 "Optical" = "Օպտիկական";
 "PD source" = "PD հոսանքի աղբյուր";
 "Plug events" = "Միացման իրադարձություններ";
-"Preview of what will be included:" = "Ներառվող տվյալների նախադիտում.";
 "Provisioned" = "Կարգավորված";
 "Quit" = "Ելք";
 "Quit %@" = "Փակել %@-ը";
 "Refresh" = "Թարմացնել";
-"Report this cable" = "Զեկուցել այս կաբելի մասին";
 "Runs as a regular Dock app with a window." = "Աշխատում է որպես սովորական հավելված՝ Dock-ում և պատուհանով:";
 "System Default" = "Համակարգի կանխադրված";
 "Settings" = "Կարգավորումներ";
@@ -76,31 +60,15 @@
 "USB device" = "USB սարք";
 "USB device disconnected" = "USB սարքն անջատվեց";
 "Unknown" = "Անհայտ";
-"Verifying signature…" = "Ստուգվում է թվային ստորագրությունը…";
-"View release" = "Տեսնել թողարկումը";
-"What gets shared?" = "Ի՞նչ տվյալներ են ուղարկվելու:";
-"WhatCable %@ is available" = "WhatCable %@-ը հասանելի է";
 "WhatCable on GitHub" = "Բացել GitHub-ում";
 "Yes" = "Այո";
-"You're on %@" = "Դուք օգտագործում եք %@ տարբերակը";
 "%lld USB devices" = "%lld USB սարք";
 "active" = "ակտիվ";
 "no active link" = "ակտիվ կապ չկա";
 
 
-/* Test Kit / Contribute Diagnostic Data consent + notifications (previously missing keys) */
 "%lld devices removed" = "%lld սարք հեռացվեց";
-"COMMUNITY" = "ՀԱՄԱՅՆՔ";
-"Contribute Diagnostic Data" = "Տրամադրել ախտորոշիչ տվյալներ";
-"Contribute Diagnostic Data…" = "Տրամադրել ախտորոշիչ տվյալներ…";
-"Privacy" = "Գաղտնիություն";
 "Pro" = "Pro";
-"Proceed" = "Շարունակել";
-"Raw IOKit registry properties for each USB-C port, the model and capabilities of any connected display (its EDID, with the serial number removed), your macOS version, and chip type. This is the same data visible in System Information." = "Հում IOKit ռեեստրի հատկություններ յուրաքանչյուր USB-C պորտի համար, միացված ցանկացած էկրանի մոդելն ու հնարավորությունները (EDID՝ սերիական համարն հանված), macOS-ի տարբերակն ու չիպի տեսակը: Սա System Information-ում տեսանելի տվյալների հետ նույնն է:";
-"What happens" = "Ինչ է տեղի ունենում";
-"What is collected" = "Ինչ է հավաքվում";
-"WhatCable runs %lld IOKit probes that read raw USB-C and Thunderbolt data from your Mac's port controller registers. The results are sent to a secure server to help improve cable and port detection." = "WhatCable-ը գործարկում է %lld IOKit զոնդ, որոնք կարդում են անմշակ USB-C և Thunderbolt տվյալներ ձեր Mac-ի պորտի կարգավորիչի ռեգիստրներից: Արդյունքներն ուղարկվում են ապահով սերվեր՝ մալուխների և պորտերի հայտնաբերումը բարելավելու համար:";
-"Your machine's hardware UUID is hashed with SHA-256 before sending. No names, accounts, serial numbers, or personal data are collected or stored." = "Ձեր մեքենայի սարքակազմի UUID-ն հեշավորվում է SHA-256-ով նախքան ուղարկելը: Ոչ մի անուն, հաշիվ, սերիական համար կամ անձնական տվյալ չի հավաքվում կամ պահվում:";
 
 /* Negotiation diagnostics + Pro UX (PR #55). English; non-English to be refined by the community translation flow. */
 "Back" = "Հետ";

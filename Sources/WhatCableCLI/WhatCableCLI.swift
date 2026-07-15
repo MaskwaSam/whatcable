@@ -48,7 +48,7 @@ struct WhatCableCLI {
         // Validate unknown flags BEFORE dispatching plugin commands. Otherwise
         // a typo alongside a plugin flag (e.g. `whatcable --pro --bogus`) would
         // silently run the plugin instead of complaining about the typo.
-        var knownFlags: Set<String> = ["--raw", "--json", "--watch", "--report", "--tb-debug", "--desktop", "--popover", "-h", "--help", "--version"]
+        var knownFlags: Set<String> = ["--raw", "--json", "--watch", "--tb-debug", "--desktop", "--popover", "-h", "--help", "--version"]
         for cmd in PluginRegistry.shared.cliCommands {
             knownFlags.formUnion(cmd.flagNames)
         }
@@ -76,7 +76,6 @@ struct WhatCableCLI {
         let showRaw = args.contains("--raw")
         let asJSON = args.contains("--json")
         let watch = args.contains("--watch")
-        let report = args.contains("--report")
 
         let provider = makeDefaultSnapshotProvider()
 
@@ -88,16 +87,11 @@ struct WhatCableCLI {
         do {
             let snapshot = try await provider.snapshot()
 
-            if report {
-                printCableReports(identities: snapshot.identities, cioCapabilities: snapshot.cioCapabilities)
-                return
-            }
-
             try printSnapshot(snapshot, asJSON: asJSON, showRaw: showRaw)
 
             // Plain text one-shot output gets a footer hint from any plugin
             // that wants one (e.g. the unlicensed-Pro hint). Suppressed for
-            // --json (machine-readable) and not reached for --watch / --report.
+            // --json (machine-readable) and not reached for --watch.
             if !asJSON {
                 for contributor in PluginRegistry.shared.cliOutputFooterContributors {
                     if let line = contributor() {
@@ -122,7 +116,6 @@ struct WhatCableCLI {
           --watch        Continuously monitor for changes (Ctrl+C to exit)
           --json         Output as JSON instead of human-readable text
           --raw          Include raw IOKit properties for each port
-          --report       Print a cable report (markdown + GitHub URL) and exit
           --desktop      Open WhatCable as a Dock app with a window
           --popover      Open WhatCable in the menu bar (popover mode)
           --tb-debug     Dump the IOThunderboltSwitch tree (for contributors helping
@@ -340,36 +333,5 @@ private func launchApp(menuBarMode: Bool) {
     } catch {
         FileHandle.standardError.write(Data("whatcable: \(error.localizedDescription)\n".utf8))
         exit(1)
-    }
-}
-
-private func printCableReports(identities: [USBPDSOP], cioCapabilities: [CIOCableCapability]) {
-    let cables = identities.filter {
-        $0.endpoint == .sopPrime || $0.endpoint == .sopDoublePrime
-    }
-    if cables.isEmpty {
-        print("No cable e-markers detected. Plug in an e-marked USB-C cable and try again.")
-        print("(Most cables under 60W don't carry an e-marker, so there's nothing to report on those.)")
-        return
-    }
-    let macModel = DarwinSystemInfo.fetchMacModel()
-    for (i, identity) in cables.enumerated() {
-        if cables.count > 1 {
-            print("=== Cable \(i + 1) of \(cables.count) ===")
-            print("")
-        }
-        // Match by canonicalJoinKey: UUID-keyed on M3+, portKey fallback on M1/M2.
-        let cio = cioCapabilities.first { $0.canonicalJoinKey == identity.canonicalJoinKey }
-        guard let payload = CableReport.payload(
-            for: identity,
-            includeSystemInfo: true,
-            macModel: macModel,
-            cioCapability: cio
-        ) else { continue }
-        print(payload.markdown)
-        print("")
-        print("Open in GitHub to file a report:")
-        print(payload.githubURL.absoluteString)
-        print("")
     }
 }

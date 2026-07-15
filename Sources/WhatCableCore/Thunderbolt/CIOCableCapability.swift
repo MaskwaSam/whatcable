@@ -46,9 +46,8 @@ public struct CIOCableCapability: Identifiable, Hashable, Sendable {
     /// exchange during link bring-up, not a static port capability.
     /// Different cables on the same port produce different values.
     /// Cleared to surface as "Cable supports asymmetric mode" (see
-    /// `research/cio-value-mappings.md`), but not yet built into any UI
-    /// as of 2026-07-03: it currently only reaches JSON output and the
-    /// cable-report markdown.
+    /// `research/cio-value-mappings.md`). It reaches the local quality
+    /// assessment and JSON output without leaving the Mac.
     public let asymmetricModeSupported: Bool?
     /// Raw CIO flag. Observed `false` on every sampled connection,
     /// including a real TB3 dock (M1 Max + ThinkPad TB3). The earlier

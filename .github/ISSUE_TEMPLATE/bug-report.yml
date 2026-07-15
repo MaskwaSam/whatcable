@@ -10,10 +10,6 @@ body:
         sections below means the maintainer can usually reproduce or
         diagnose without a back-and-forth.
 
-        Want to submit a known-good or counterfeit cable's fingerprint
-        to the public database instead? Use the **Cable report** template
-        from the chooser, or click "Report this cable" inside the app.
-
   - type: textarea
     id: summary
     attributes:

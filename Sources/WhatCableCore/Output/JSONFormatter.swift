@@ -306,9 +306,7 @@ private struct PortDTO: Codable {
 
         self.powerSources = port.connectionActive != false ? sources.map { PowerSourceDTO(source: $0) } : []
 
-        let cableEmarker = identities.first {
-            $0.endpoint == .sopPrime || $0.endpoint == .sopDoublePrime
-        }
+        let cableEmarker = USBPDSOP.preferredCableIdentity(in: identities)
         let partner = identities.first { $0.endpoint == .sop }
         self.cable = cableEmarker.map { CableDTO(identity: $0, partner: partner) }
 

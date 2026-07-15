@@ -11,27 +11,16 @@
 "Cancel" = "취소";
 "Charger connected" = "충전기 연결됨";
 "Charger disconnected" = "충전기 분리됨";
-"Check for Updates…" = "업데이트 확인…";
 "Connected devices" = "연결된 기기";
 "Connected: %@" = "연결됨: %@";
 "Connection" = "연결";
 "Display" = "디스플레이";
 "Desktop Mac: charger identity (FedDetails) is not available." = "데스크탑 Mac: 충전기 정보(FedDetails)를 사용할 수 없어요.";
 "Done" = "완료";
-"Downloading…" = "다운로드 중…";
-"Newer version found, installing it…" = "최신 버전을 찾았습니다. 설치 중…";
-"Checking for the latest version…" = "최신 버전 확인 중…";
-"File a GitHub issue with this cable's e-marker fingerprint" = "이 케이블의 E-marker 핑거프린트로 GitHub 이슈 등록";
 "Font size" = "글자 크기";
 "Opacity" = "불투명도";
-"Helps the maintainer reproduce charger / cable behavior tied to specific hardware." = "개발자가 특정 하드웨어에서 생기는 충전기/케이블 문제를 재현하는 데 도움이 됩니다.";
 "Hide empty ports" = "빈 포트 숨기기";
 "Host (%@)" = "호스트 (%@)";
-"Include Mac model and macOS version" = "Mac 모델과 macOS 버전 포함";
-"Install failed: %@" = "설치 실패: %@";
-"This account can't update apps in this location. Download the new version from whatcable.uk, or update with Homebrew." = "이 계정은 이 위치의 앱을 업데이트할 수 없습니다. whatcable.uk에서 새 버전을 다운로드하거나 Homebrew로 업데이트하세요.";
-"Install update" = "업데이트 설치";
-"Installing, WhatCable will relaunch" = "설치 중입니다. WhatCable이 다시 시작됩니다";
 "Keep window open" = "창 계속 열어 두기";
 "Language" = "언어";
 "Launch at login" = "로그인 시 실행";
@@ -49,18 +38,13 @@
 "Nothing connected" = "연결되지 않음";
 "Notifications" = "알림";
 "Notify on cable changes" = "케이블 변경 시 알림";
-"Notify on app updates" = "앱 업데이트 시 알림";
-"Open in GitHub" = "GitHub에서 열기";
-"Opens a pre-filled GitHub issue in your browser. Nothing is sent until you submit there." = "미리 작성된 GitHub 이슈를 브라우저에서 열어요. GitHub에서 제출하기 전까지는 아무것도 전송되지 않아요.";
 "Optical" = "광 케이블";
 "PD source" = "PD 전원";
 "Plug events" = "연결/분리 이벤트";
-"Preview of what will be included:" = "포함될 내용 미리보기:";
 "Provisioned" = "구성됨";
 "Quit" = "종료";
 "Quit %@" = "%@ 종료";
 "Refresh" = "새로 고침";
-"Report this cable" = "이 케이블 보고";
 "Runs as a regular Dock app with a window." = "창이 있는 일반 Dock 앱으로 실행됩니다.";
 "System Default" = "시스템 기본값";
 "Settings" = "설정";
@@ -76,30 +60,14 @@
 "USB device" = "USB 기기";
 "USB device disconnected" = "USB 기기 분리됨";
 "Unknown" = "알 수 없음";
-"Verifying signature…" = "서명 확인 중…";
-"View release" = "릴리스 보기";
-"What gets shared?" = "무엇이 공유되나요?";
-"WhatCable %@ is available" = "WhatCable %@ 업데이트가 있어요";
 "WhatCable on GitHub" = "GitHub에서 WhatCable 보기";
 "Yes" = "예";
-"You're on %@" = "현재 버전: %@";
 "%lld USB devices" = "USB 기기 %lld개";
 "active" = "활성";
 "no active link" = "활성화된 링크 없음";
 
-/* Test Kit / Contribute Diagnostic Data consent + notifications (previously missing keys) */
 "%lld devices removed" = "%lld개의 기기 제거됨";
-"COMMUNITY" = "커뮤니티";
-"Contribute Diagnostic Data" = "진단 데이터 제공";
-"Contribute Diagnostic Data…" = "진단 데이터 제공…";
-"Privacy" = "개인정보 보호";
 "Pro" = "Pro";
-"Proceed" = "계속";
-"Raw IOKit registry properties for each USB-C port, the model and capabilities of any connected display (its EDID, with the serial number removed), your macOS version, and chip type. This is the same data visible in System Information." = "각 USB-C 포트의 IOKit 레지스트리 원시 속성, 연결된 디스플레이의 모델과 성능(EDID에서 일련번호 제거됨), macOS 버전, 칩 종류입니다. 이는 시스템 정보에서 볼 수 있는 것과 동일한 데이터예요.";
-"What happens" = "어떤 일이 일어나나요";
-"What is collected" = "수집되는 정보";
-"WhatCable runs %lld IOKit probes that read raw USB-C and Thunderbolt data from your Mac's port controller registers. The results are sent to a secure server to help improve cable and port detection." = "WhatCable은 Mac의 포트 컨트롤러 레지스터에서 USB-C 및 Thunderbolt 원시 데이터를 읽는 IOKit 프로브 %lld개를 실행합니다. 그 결과는 케이블과 포트 감지 기능을 개선하기 위해 보안 서버로 전송됩니다.";
-"Your machine's hardware UUID is hashed with SHA-256 before sending. No names, accounts, serial numbers, or personal data are collected or stored." = "기기의 하드웨어 UUID는 전송 전에 SHA-256으로 해시 처리됩니다. 이름, 계정, 일련번호 등 개인 데이터는 수집하거나 저장하지 않아요.";
 
 /* Negotiation diagnostics + Pro UX (PR #55). English; non-English to be refined by the community translation flow. */
 "Back" = "뒤로";

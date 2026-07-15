@@ -11,27 +11,16 @@
 "Cancel" = "Cancel";
 "Charger connected" = "Charger connected";
 "Charger disconnected" = "Charger disconnected";
-"Check for Updates…" = "Check for Updates…";
 "Connected devices" = "Connected devices";
 "Connected: %@" = "Connected: %@";
 "Connection" = "Connection";
 "Display" = "Display";
 "Desktop Mac: charger identity (FedDetails) is not available." = "Desktop Mac: charger identity (FedDetails) is not available.";
 "Done" = "Done";
-"Downloading…" = "Downloading…";
-"Newer version found, installing it…" = "Newer version found, installing it…";
-"Checking for the latest version…" = "Checking for the latest version…";
-"File a GitHub issue with this cable's e-marker fingerprint" = "File a GitHub issue with this cable's e-marker fingerprint";
 "Font size" = "Font size";
 "Opacity" = "Opacity";
-"Helps the maintainer reproduce charger / cable behavior tied to specific hardware." = "Helps the maintainer reproduce charger / cable behavior tied to specific hardware.";
 "Hide empty ports" = "Hide empty ports";
 "Host (%@)" = "Host (%@)";
-"Include Mac model and macOS version" = "Include Mac model and macOS version";
-"Install failed: %@" = "Install failed: %@";
-"This account can't update apps in this location. Download the new version from whatcable.uk, or update with Homebrew." = "This account can't update apps in this location. Download the new version from whatcable.uk, or update with Homebrew.";
-"Install update" = "Install update";
-"Installing, WhatCable will relaunch" = "Installing, WhatCable will relaunch";
 "Keep window open" = "Keep window open";
 "Language" = "Language";
 "Launch at login" = "Launch at login";
@@ -52,18 +41,13 @@
 "Nothing connected" = "Nothing connected";
 "Notifications" = "Notifications";
 "Notify on cable changes" = "Notify on cable changes";
-"Notify on app updates" = "Notify on app updates";
-"Open in GitHub" = "Open in GitHub";
-"Opens a pre-filled GitHub issue in your browser. Nothing is sent until you submit there." = "Opens a pre-filled GitHub issue in your browser. Nothing is sent until you submit there.";
 "Optical" = "Optical";
 "PD source" = "PD source";
 "Plug events" = "Plug events";
-"Preview of what will be included:" = "Preview of what will be included:";
 "Provisioned" = "Provisioned";
 "Quit" = "Quit";
 "Quit %@" = "Quit %@";
 "Refresh" = "Refresh";
-"Report this cable" = "Report this cable";
 "Runs as a regular Dock app with a window." = "Runs as a regular Dock app with a window.";
 "System Default" = "System Default";
 "Settings" = "Settings";
@@ -79,30 +63,14 @@
 "USB device" = "USB device";
 "USB device disconnected" = "USB device disconnected";
 "Unknown" = "Unknown";
-"Verifying signature…" = "Verifying signature…";
-"View release" = "View release";
-"What gets shared?" = "What gets shared?";
-"WhatCable %@ is available" = "WhatCable %@ is available";
 "WhatCable on GitHub" = "WhatCable on GitHub";
 "Yes" = "Yes";
-"You're on %@" = "You're on %@";
 "%lld USB devices" = "%lld USB devices";
 "active" = "active";
 "no active link" = "no active link";
 
-/* Test Kit / Contribute Diagnostic Data consent + notifications (previously missing keys) */
 "%lld devices removed" = "%lld devices removed";
-"COMMUNITY" = "COMMUNITY";
-"Contribute Diagnostic Data" = "Contribute Diagnostic Data";
-"Contribute Diagnostic Data…" = "Contribute Diagnostic Data…";
-"Privacy" = "Privacy";
 "Pro" = "Pro";
-"Proceed" = "Proceed";
-"Raw IOKit registry properties for each USB-C port, the model and capabilities of any connected display (its EDID, with the serial number removed), your macOS version, and chip type. This is the same data visible in System Information." = "Raw IOKit registry properties for each USB-C port, the model and capabilities of any connected display (its EDID, with the serial number removed), your macOS version, and chip type. This is the same data visible in System Information.";
-"What happens" = "What happens";
-"What is collected" = "What is collected";
-"WhatCable runs %lld IOKit probes that read raw USB-C and Thunderbolt data from your Mac's port controller registers. The results are sent to a secure server to help improve cable and port detection." = "WhatCable runs %lld IOKit probes that read raw USB-C and Thunderbolt data from your Mac's port controller registers. The results are sent to a secure server to help improve cable and port detection.";
-"Your machine's hardware UUID is hashed with SHA-256 before sending. No names, accounts, serial numbers, or personal data are collected or stored." = "Your machine's hardware UUID is hashed with SHA-256 before sending. No names, accounts, serial numbers, or personal data are collected or stored.";
 
 /* Negotiation diagnostics + Pro UX (PR #55). English; non-English to be refined by the community translation flow. */
 "Back" = "Back";

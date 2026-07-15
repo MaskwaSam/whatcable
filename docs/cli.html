@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>WhatCable CLI: USB-C Diagnostics in Your Terminal</title>
-<meta name="description" content="Command-line interface for WhatCable. USB-C cable diagnostics, JSON output, watch mode, and cable reports from your terminal.">
+<meta name="description" content="Command-line interface for WhatCable. USB-C cable diagnostics, JSON output, raw hardware details, and watch mode from your terminal.">
 
 <link rel="canonical" href="https://www.whatcable.uk/cli">
 <link rel="icon" href="/icon.png" type="image/png">
@@ -12,13 +12,13 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.whatcable.uk/cli">
 <meta property="og:title" content="WhatCable CLI: USB-C Diagnostics in Your Terminal">
-<meta property="og:description" content="Command-line interface for WhatCable. USB-C cable diagnostics, JSON output, watch mode, and cable reports from your terminal.">
+<meta property="og:description" content="Command-line interface for WhatCable. USB-C cable diagnostics, JSON output, raw hardware details, and watch mode from your terminal.">
 <meta property="og:image" content="https://www.whatcable.uk/screenshot.webp">
 
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="WhatCable CLI: USB-C Diagnostics in Your Terminal">
-<meta name="twitter:description" content="Command-line interface for WhatCable. USB-C cable diagnostics, JSON output, watch mode, and cable reports from your terminal.">
+<meta name="twitter:description" content="Command-line interface for WhatCable. USB-C cable diagnostics, JSON output, raw hardware details, and watch mode from your terminal.">
 <meta name="twitter:image" content="https://www.whatcable.uk/screenshot.webp">
 
 
@@ -352,7 +352,7 @@
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "WhatCable CLI",
-  "description": "Command-line interface for WhatCable. USB-C cable diagnostics, JSON output, watch mode, and cable reports from your terminal.",
+  "description": "Command-line interface for WhatCable. USB-C cable diagnostics, JSON output, raw hardware details, and watch mode from your terminal.",
   "url": "https://www.whatcable.uk/cli",
   "isPartOf": {
     "@type": "WebSite",
@@ -418,8 +418,6 @@
       
       
         <a class="button secondary" href="https://github.com/darrylmorley/whatcable">GitHub</a>
-      
-        <a class="button accent" href="/pro">Get Pro</a>
       
     </div>
   </div>
@@ -506,43 +504,6 @@
 <p>Use <code>--raw</code> to include the underlying IOKit properties alongside the summary. Useful for debugging or filing bug reports.</p>
 <pre><code><span class="prompt">$</span> whatcable --raw</code></pre>
 
-<h3>Cable report</h3>
-<p>
-  Use <code>--report</code> to generate a markdown report for each e-marked cable. It includes the cable's
-  vendor ID, product ID, capability flags, and a pre-filled GitHub issue URL.
-</p>
-<pre><code><span class="prompt">$</span> whatcable --report</code></pre>
-<p>
-  If no e-marker data is available, the command tells you so. Two reasons that can happen:
-  either the cable genuinely doesn't have an e-marker chip (USB-PD doesn't require one below 3A),
-  or macOS hasn't asked for it yet (it only does that when negotiating above 3A,
-  so a 20W charger is unlikely to trigger the read). Try a higher-wattage charger if you're not sure.
-</p>
-
-<h2>Pro from the command line</h2>
-<p>
-  WhatCable Pro adds live power telemetry plus licence management from the terminal.
-  Activations sync with the menu bar app on the same Mac, so activating from one unlocks
-  Pro in the other.
-</p>
-<pre><code><span class="prompt">$</span> whatcable --monitor                        <span class="comment"># live power telemetry, Ctrl+C to exit</span>
-<span class="prompt">$</span> whatcable --monitor-json                   <span class="comment"># newline-delimited JSON, for scripting</span>
-<span class="prompt">$</span> whatcable --dashboard                      <span class="comment"># full-screen TUI dashboard (Tab cycles screens, q quits)</span>
-<span class="prompt">$</span> whatcable --activate XXXX-XXXX-XXXX-XXXX   <span class="comment"># validate and store a licence</span>
-<span class="prompt">$</span> whatcable --licence                        <span class="comment"># show current licence status</span>
-<span class="prompt">$</span> whatcable --deactivate                     <span class="comment"># remove stored licence from this machine</span>
-<span class="prompt">$</span> whatcable --pro                            <span class="comment"># show Pro features, open purchase page</span></code></pre>
-<p>
-  Full-screen live dashboard in your terminal. Tab cycles Overview, Negotiation, and Power screens,
-  arrow keys select ports, q quits. Requires Pro.
-</p>
-<p>
-  Unlicensed users see a one-line footer at the end of plain text output pointing at
-  <code>whatcable --pro</code>. Run <code>whatcable --silence-pro-hints</code> to hide it,
-  <code>whatcable --show-pro-hints</code> to bring it back. The footer is suppressed
-  automatically when output is piped, redirected, or used with <code>--json</code>.
-</p>
-
 <h2>All flags</h2>
 <pre><code><span class="prompt">$</span> whatcable --help
 
@@ -554,21 +515,17 @@ Options:
   --watch        Continuously monitor for changes (Ctrl+C to exit)
   --json         Output as JSON instead of human-readable text
   --raw          Include raw IOKit properties for each port
-  --report       Print a cable report (markdown + GitHub URL) and exit
   --desktop      Open WhatCable as a Dock app with a window
   --popover      Open WhatCable in the menu bar (popover mode)
+  --tb-debug     Dump the IOThunderboltSwitch tree (for contributors helping
+                 design the Thunderbolt fabric feature). See issue tracker.
   --version      Print version and exit
-  -h, --help     Show this help and exit
-  --dashboard    Live TUI dashboard (WhatCable Pro)
-  --monitor      Monitor live power telemetry (WhatCable Pro)
-  --monitor-json Output live power telemetry as newline-delimited JSON
-  --test-kit     Run diagnostic probes and submit data to help improve WhatCable
-  --pro          Show WhatCable Pro features and open the purchase page
-  --silence-pro-hints  Stop showing the Pro hint at the end of CLI output
-  --show-pro-hints     Re-enable the Pro hint shown at the end of CLI output
-  --activate KEY Activate a WhatCable Pro licence (KEY = XXXX-XXXX-XXXX-XXXX)
-  --deactivate   Remove the stored Pro licence from this machine
-  --licence      Show the current Pro licence status</code></pre>
+  -h, --help     Show this help and exit</code></pre>
+
+<div class="note">
+  <strong>Local only:</strong> the CLI reads the same macOS hardware state as the app.
+  It has no update check, cable-report submission, diagnostic upload, account, or paid feature flags.
+</div>
 
 <h2>Requirements</h2>
 <ul>
@@ -601,12 +558,6 @@ Options:
         <span class="sep">·</span>
       
         <a href="/blog">Blog</a>
-        <span class="sep">·</span>
-      
-        <a href="/pro">Pro</a>
-        <span class="sep">·</span>
-      
-        <a href="/support">Support</a>
         <span class="sep">·</span>
       
         <a href="/press">Press</a>

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>USB-C Cable Database: E-Marker Fingerprints | WhatCable</title>
-<meta name="description" content="A growing database of USB-C cables with real e-marker fingerprints reported by WhatCable users. Search by brand, vendor, speed, or VID to identify what your cable actually is.">
+<meta name="description" content="A reference database of USB-C cables with real e-marker fingerprints from historical community reports and test-kit research. Search by brand, vendor, speed, or VID.">
 
 <link rel="canonical" href="https://www.whatcable.uk/cables">
 <link rel="icon" href="/icon.png" type="image/png">
@@ -12,13 +12,13 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.whatcable.uk/cables">
 <meta property="og:title" content="USB-C Cable Database: E-Marker Fingerprints | WhatCable">
-<meta property="og:description" content="A growing database of USB-C cables with real e-marker fingerprints reported by WhatCable users. Search by brand, vendor, speed, or VID to identify what your cable actually is.">
+<meta property="og:description" content="A reference database of USB-C cables with real e-marker fingerprints from historical community reports and test-kit research. Search by brand, vendor, speed, or VID.">
 <meta property="og:image" content="https://www.whatcable.uk/screenshot.webp">
 
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="USB-C Cable Database: E-Marker Fingerprints | WhatCable">
-<meta name="twitter:description" content="A growing database of USB-C cables with real e-marker fingerprints reported by WhatCable users. Search by brand, vendor, speed, or VID to identify what your cable actually is.">
+<meta name="twitter:description" content="A reference database of USB-C cables with real e-marker fingerprints from historical community reports and test-kit research. Search by brand, vendor, speed, or VID.">
 <meta name="twitter:image" content="https://www.whatcable.uk/screenshot.webp">
 
 
@@ -440,8 +440,6 @@
       
         <a class="button secondary" href="https://github.com/darrylmorley/whatcable">GitHub</a>
       
-        <a class="button accent" href="/pro">Get Pro</a>
-      
     </div>
   </div>
 </nav>
@@ -451,9 +449,9 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "WhatCable cable fingerprint database",
-  "description": "Crowd-sourced USB-C cable e-marker fingerprints reported via WhatCable. Each entry records the cable's USB-IF VID/PID, cable VDO bitfield, advertised speed, power rating, and a link to the original report.",
+  "description": "USB-C cable e-marker fingerprints assembled from historical community reports and test-kit research. Each entry records the cable's USB-IF VID/PID, cable VDO bitfield, advertised speed, power rating, and its source.",
   "url": "https://www.whatcable.uk/cables",
-  "dateModified": "2026-07-13T13:12:00.897Z",
+  "dateModified": "2026-07-15T01:25:18.749Z",
   "keywords": [
     "USB-C", "USB4", "Thunderbolt", "Thunderbolt 5", "e-marker",
     "USB Power Delivery", "USB-C cable database", "cable VDO", "USB-IF VID"
@@ -478,7 +476,7 @@
 <main>
   <div class="wrap-cables">
     <h1>USB-C Cable Database</h1>
-    <p class="subtitle">Last updated 13 July 2026. 102 cables.</p>
+    <p class="subtitle">Last updated 15 July 2026. 102 cables.</p>
 
     <p>
       Every USB-C cable with an e-marker chip reports an identity when you
@@ -1961,22 +1959,21 @@
       </div>
     </noscript>
 
-    <h2>Add your cable</h2>
-    <p>Every report makes the database more useful. Here's how:</p>
-    <ol class="patterns">
-      <li><strong>Install WhatCable</strong> (free, open source). Download from <a href="/">the homepage</a> or via Homebrew.</li>
-      <li><strong>Plug in a cable</strong> and open the menu bar popover.</li>
-      <li><strong>Click "Report this cable".</strong> WhatCable opens a pre-filled GitHub issue with the e-marker fields. Review it and submit.</li>
-    </ol>
+    <h2>About this reference data</h2>
     <p>
-      Reports land at
-      <a href="https://github.com/darrylmorley/whatcable/issues?q=label%3Acable-report">the cable-report tracker</a>.
-      Once triaged, they appear here within a day or two.
+      This table preserves the project's existing cable corpus, including
+      historical community reports and test-kit research. The local app no
+      longer has a cable-report action or upload workflow. Saved cable tests
+      stay in a local JSON file and are never added to this database.
+    </p>
+    <p>
+      The source links in the table and the historical report tracker open
+      GitHub in your browser only when you choose them.
     </p>
 
     <div class="cables-cta">
       <a href="/" class="button primary">Download WhatCable</a>
-      <a href="https://github.com/darrylmorley/whatcable/issues?q=label%3Acable-report" class="button secondary">Browse all reports on GitHub</a>
+      <a href="https://github.com/darrylmorley/whatcable/issues?q=label%3Acable-report" class="button secondary">Browse historical reports on GitHub</a>
     </div>
   </div>
 </main>
@@ -2001,12 +1998,6 @@
         <span class="sep">·</span>
       
         <a href="/blog">Blog</a>
-        <span class="sep">·</span>
-      
-        <a href="/pro">Pro</a>
-        <span class="sep">·</span>
-      
-        <a href="/support">Support</a>
         <span class="sep">·</span>
       
         <a href="/press">Press</a>

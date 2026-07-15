@@ -31,11 +31,6 @@ struct WhatCableApp: App {
                         delegate.showAboutPanel()
                     }
                 }
-                CommandGroup(after: .appInfo) {
-                    Button(String(localized: "Check for Updates…", bundle: _appLocalizedBundle)) {
-                        UpdateChecker.shared.check(silent: false)
-                    }
-                }
                 CommandGroup(after: .windowSize) {
                     let items = PluginRegistry.shared.menuItems[.afterWindowSize] ?? []
                     ForEach(items) { item in
@@ -43,6 +38,10 @@ struct WhatCableApp: App {
                     }
                 }
                 CommandGroup(after: .toolbar) {
+                    Button(String(localized: "Saved Cables", bundle: _coreLocalizedBundle)) {
+                        delegate.showSavedCablesPanel(nil)
+                    }
+                    .keyboardShortcut("s", modifiers: [.command, .shift])
                     Button(String(localized: "Refresh", bundle: _appLocalizedBundle)) {
                         delegate.menuRefresh()
                     }
@@ -104,12 +103,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
         WatcherHub.shared.start()
         NotificationManager.shared.start()
         WidgetDataWriter.shared.start()
-        UpdateChecker.shared.start()
         log.notice("launch: subsystems started")
 
         // Run launch hooks here, after all singletons have been started.
         // Hooks registered by plugins may call into NotificationManager,
-        // WidgetDataWriter, UpdateChecker, or WatcherHub; running them in
+        // WidgetDataWriter, or WatcherHub; running them in
         // App.init() (before applicationDidFinishLaunching) meant those
         // singletons were still in their private init and not yet started.
         let launchHooks = PluginRegistry.shared.launchHooks
@@ -119,11 +117,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
             }
         }
 
+        let shouldPresentMainSurface = CommandLine.arguments.contains("--show-ui")
+        if shouldPresentMainSurface {
+            // A transient popover would close again as soon as the launching
+            // terminal/Codex process regains focus. Keep this local-run
+            // surface open for the session so the launch is actually visible.
+            Self.refreshSignal.keepOpen = true
+        }
+
         if AppSettings.shared.needsOnboarding {
             showWelcomeWindow()
         } else {
             applyDisplayMode(menuBar: AppSettings.shared.useMenuBarMode)
             log.notice("launch: display mode applied, menuBar=\(AppSettings.shared.useMenuBarMode)")
+
+            // The project-local runner passes --show-ui so launching from
+            // Codex or Terminal presents something visible even when the app
+            // is configured as a menu-bar accessory. Normal installed-app
+            // launches keep the user's usual unobtrusive menu-bar behaviour.
+            if shouldPresentMainSurface {
+                DispatchQueue.main.async { [weak self] in
+                    self?.presentMainSurface()
+                }
+            }
         }
 
         // Live-switch when the user flips the toggle in Settings.
@@ -207,6 +223,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
             .receive(on: DispatchQueue.main)
             .sink { [weak self] route in
                 guard route != nil else { return }
+                Self.refreshSignal.showSettings = false
+                Self.refreshSignal.showSavedCables = false
                 self?.presentMainSurface()
             }
             .store(in: &cancellables)
@@ -241,10 +259,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
         } else {
             setUpWindowMode()
         }
-    }
-
-    func applicationWillTerminate(_ notification: Notification) {
-        TestKitRunner.shared.cancel()
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
@@ -659,9 +673,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
             popover.performClose(nil)
         } else {
             Self.refreshSignal.bump()
-            // Refresh the offered update version on open, throttled so it
-            // doesn't hit GitHub on every panel open (issue #372).
-            UpdateChecker.shared.checkIfStale()
             popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
             popover.contentViewController?.view.window?.makeKey()
         }
@@ -675,20 +686,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
         pinItem.state = Self.refreshSignal.keepOpen ? .on : .off
         menu.addItem(pinItem)
         menu.addItem(.separator())
+        menu.addItem(.init(title: String(localized: "Saved Cables", bundle: _coreLocalizedBundle), action: #selector(menuSavedCables), keyEquivalent: ""))
         menu.addItem(.init(title: String(localized: "Settings…", bundle: _appLocalizedBundle), action: #selector(menuSettings), keyEquivalent: ","))
         for builder in PluginRegistry.shared.nsMenuItemBuilders[.statusItemMenu] ?? [] {
             menu.addItem(builder())
         }
-        menu.addItem(.init(title: String(localized: "Check for Updates…", bundle: _appLocalizedBundle), action: #selector(menuCheckUpdates), keyEquivalent: ""))
-        let testKitItem = NSMenuItem(
-            title: String(localized: "Contribute Diagnostic Data…", bundle: _appLocalizedBundle),
-            action: #selector(menuRunTestKit),
-            keyEquivalent: ""
-        )
-        if TestKitRunner.shared.isRunning {
-            testKitItem.isEnabled = false
-        }
-        menu.addItem(testKitItem)
         menu.addItem(.separator())
         menu.addItem(.init(title: String(localized: "About \(AppInfo.name)", bundle: _appLocalizedBundle), action: #selector(showAboutPanel), keyEquivalent: ""))
         menu.addItem(.init(title: String(localized: "WhatCable on GitHub", bundle: _appLocalizedBundle), action: #selector(menuHelp), keyEquivalent: ""))
@@ -714,25 +716,33 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
         showSettings()
     }
 
+    @objc private func menuSavedCables() {
+        showSavedCables()
+    }
+
     @objc func showSettingsPanel(_ sender: Any?) {
         showSettings()
+    }
+
+    @objc func showSavedCablesPanel(_ sender: Any?) {
+        showSavedCables()
     }
 
 
     private func showSettings() {
         NSApp.activate()
+        Self.refreshSignal.activeProScreen = nil
+        Self.refreshSignal.showSavedCables = false
         Self.refreshSignal.showSettings = true
-        if AppSettings.shared.useMenuBarMode {
-            if let button = statusItem?.button, let popover, !popover.isShown {
-                togglePopover(from: button)
-            }
-        } else {
-            if let window {
-                window.makeKeyAndOrderFront(nil)
-            } else {
-                setUpWindowMode()
-            }
-        }
+        presentMainSurface()
+    }
+
+    private func showSavedCables() {
+        NSApp.activate()
+        Self.refreshSignal.activeProScreen = nil
+        Self.refreshSignal.showSettings = false
+        Self.refreshSignal.showSavedCables = true
+        presentMainSurface()
     }
 
     @objc func showAboutPanel() {
@@ -751,16 +761,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
             .credits: credits,
             .init(rawValue: "Copyright"): AppInfo.copyright
         ])
-    }
-
-
-    @objc private func menuRunTestKit() {
-        showSettings()
-        Self.refreshSignal.showTestKitConsent = true
-    }
-
-    @objc private func menuCheckUpdates() {
-        UpdateChecker.shared.check(silent: false)
     }
 
     @objc private func menuHelp() {
@@ -834,8 +834,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
             if self.popover != nil { WatcherHub.shared.setUIVisible(false) }
             Self.refreshSignal.optionHeld = false
             Self.refreshSignal.showSettings = false
-            Self.refreshSignal.showTestKitConsent = false
+            Self.refreshSignal.showSavedCables = false
         }
     }
 }
-

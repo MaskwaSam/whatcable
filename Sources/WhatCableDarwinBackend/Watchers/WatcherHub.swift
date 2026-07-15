@@ -1,5 +1,6 @@
 import Foundation
 import Combine
+import WhatCableCore
 
 /// Single owner of the app's IOKit watchers. Lives in the backend (not the app
 /// target) so both the menu bar app and the Pro plugin can share one set of
@@ -18,6 +19,11 @@ public final class WatcherHub {
     public let usb3Watcher    = USB3TransportWatcher()
     public let trmWatcher     = TRMTransportWatcher()
     public let displayWatcher = DisplayPortTransportWatcher()
+    /// Live electrical evidence for the free cable-quality card. This watcher
+    /// is deliberately started only while at least one UI surface is visible:
+    /// its one-second resistance sampling is useful on screen but unnecessary
+    /// background work while the menu-bar popover is closed.
+    public let telemetryWatcher = PowerTelemetryWatcher()
 
     /// Fires once after each steady-poll or burst `refreshAll()`. Lets an
     /// always-on consumer (the Pro cable-history sampler) sample at the hub's
@@ -30,6 +36,12 @@ public final class WatcherHub {
     private var pollTask: Task<Void, Never>?
     private var burstTask: Task<Void, Never>?
     private var cancellables = Set<AnyCancellable>()
+    /// Connection/e-marker signatures used solely to keep the resistance
+    /// regression scoped to the cable that produced its samples. A new cable
+    /// can negotiate the same voltage/current pair as the old one, so the
+    /// accumulator's contract fingerprint is not sufficient on its own.
+    private var resistancePortSignature: [String: String] = [:]
+    private var resistanceCableSignature: [String] = []
 
     /// Steady-poll cadence. 1 Hz while a UI surface (the popover or a visible
     /// window) is on screen, so live readings tick smoothly. When nothing is
@@ -65,6 +77,9 @@ public final class WatcherHub {
         usb3Watcher.start()
         trmWatcher.start()
         displayWatcher.start()
+
+        resistancePortSignature = Self.portConnectionSignature(portWatcher.ports)
+        resistanceCableSignature = Self.cableIdentitySignature(pdWatcher.identities)
 
         // Lets powerWatcher.refresh() synthesize a per-port source when macOS
         // never publishes a real IOPortFeaturePowerSource node (M1 Pro/Max/Ultra
@@ -111,12 +126,19 @@ public final class WatcherHub {
             visibleSurfaces.remove(surface)
         }
         guard wasVisible != isUIVisible else { return }
-        if isUIVisible { refreshAll() }
+        if isUIVisible {
+            telemetryWatcher.updatePorts(portWatcher.ports)
+            telemetryWatcher.start()
+            refreshAll()
+        } else {
+            telemetryWatcher.stop()
+        }
         startPoll()
     }
 
     public func refreshAll() {
         portWatcher.refresh()
+        telemetryWatcher.updatePorts(portWatcher.ports)
         // pdWatcher before powerWatcher: PowerSourceSynthesis's partner-kind
         // attribution rung (issue #401) needs this tick's identities, not
         // last tick's, to recognise a power-brick SOP partner.
@@ -142,6 +164,18 @@ public final class WatcherHub {
     }
 
     private func setupBurstTriggers() {
+        portWatcher.$ports
+            .dropFirst()
+            .sink { [weak self] ports in
+                guard let self else { return }
+                let signature = Self.portConnectionSignature(ports)
+                if signature != self.resistancePortSignature {
+                    self.resistancePortSignature = signature
+                    self.telemetryWatcher.resetResistanceBaseline()
+                }
+            }
+            .store(in: &cancellables)
+
         deviceWatcher.$devices
             .dropFirst()
             .sink { [weak self] _ in
@@ -160,11 +194,38 @@ public final class WatcherHub {
 
         pdWatcher.$identities
             .dropFirst()
-            .sink { [weak self] _ in
+            .sink { [weak self] identities in
                 guard let self else { return }
+                let signature = Self.cableIdentitySignature(identities)
+                if signature != self.resistanceCableSignature {
+                    self.resistanceCableSignature = signature
+                    self.telemetryWatcher.resetResistanceBaseline()
+                }
                 self.scheduleBurst()
             }
             .store(in: &cancellables)
+    }
+
+    private static func portConnectionSignature(_ ports: [AppleHPMInterface]) -> [String: String] {
+        Dictionary(uniqueKeysWithValues: ports.map { port in
+            let key = port.portKey ?? port.serviceName
+            let active = port.connectionActive.map(String.init) ?? "unknown"
+            let plugEvents = port.plugEventCount.map(String.init) ?? "unknown"
+            let connections = port.connectionCount.map(String.init) ?? "unknown"
+            let orientation = port.plugOrientation.map(String.init) ?? "unknown"
+            return (key, "\(active)|\(plugEvents)|\(connections)|\(orientation)")
+        })
+    }
+
+    private static func cableIdentitySignature(_ identities: [USBPDSOP]) -> [String] {
+        identities.compactMap { identity in
+            guard identity.endpoint == .sopPrime || identity.endpoint == .sopDoublePrime else {
+                return nil
+            }
+            let vdos = identity.vdos.map { String($0, radix: 16) }.joined(separator: "-")
+            return "\(identity.portKey)|\(identity.endpoint.rawValue)|\(identity.vendorID)|\(identity.productID)|\(identity.bcdDevice)|\(vdos)"
+        }
+        .sorted()
     }
 
     private func scheduleBurst() {

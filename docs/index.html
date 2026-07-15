@@ -562,16 +562,16 @@
   .home .feature h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
   .home .feature p { color: var(--ink-soft); font-size: 14.5px; line-height: 1.55; }
 
-  .home .free-pro-split { padding: 72px 0; border-bottom: 1px solid var(--line); }
-  .home .free-pro-inner { max-width: 620px; }
-  .home .free-pro-inner h2 {
+  .home .local-first { padding: 72px 0; border-bottom: 1px solid var(--line); }
+  .home .local-first-inner { max-width: 620px; }
+  .home .local-first-inner h2 {
     font-size: clamp(26px, 3.2vw, 36px);
     line-height: 1.1;
     letter-spacing: -0.01em;
     font-weight: 700;
     margin-bottom: 20px;
   }
-  .home .free-pro-inner p {
+  .home .local-first-inner p {
     color: var(--ink-soft);
     font-size: 16px;
     line-height: 1.65;
@@ -720,22 +720,22 @@
   .home .cable-speed.usb3 { background: #cce5ff; color: #004085; }
   .home .cable-speed.usb2 { background: #fef3cd; color: #856404; }
 
-  .home .pro-teaser {
+  .home .cable-tools {
     background: var(--panel);
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
   }
-  .home .pro-teaser-inner {
+  .home .cable-tools-inner {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     gap: 56px;
     align-items: center;
   }
-  .home .pro-teaser-copy p { color: var(--ink-soft); font-size: 16px; line-height: 1.6; margin-bottom: 16px; }
-  .home .pro-teaser-price { font-weight: 600; color: var(--ink) !important; font-size: 15px !important; }
-  .home .pro-teaser-actions { margin-top: 24px; }
-  .home .pro-teaser-highlights { display: grid; gap: 20px; }
-  .home .pro-highlight {
+  .home .cable-tools-copy p { color: var(--ink-soft); font-size: 16px; line-height: 1.6; margin-bottom: 16px; }
+  .home .cable-tools-note { font-weight: 600; color: var(--ink) !important; font-size: 15px !important; }
+  .home .cable-tools-actions { margin-top: 24px; }
+  .home .cable-tools-highlights { display: grid; gap: 20px; }
+  .home .tool-highlight {
     display: grid;
     grid-template-columns: 36px minmax(0, 1fr);
     gap: 14px;
@@ -745,9 +745,9 @@
     border: 1px solid var(--line);
     background: var(--bg);
   }
-  .home .pro-highlight svg { margin-top: 2px; color: var(--accent); }
-  .home .pro-highlight strong { display: block; font-size: 14.5px; font-weight: 600; margin-bottom: 3px; }
-  .home .pro-highlight span { color: var(--ink-soft); font-size: 13.5px; line-height: 1.45; }
+  .home .tool-highlight svg { margin-top: 2px; color: var(--accent); }
+  .home .tool-highlight strong { display: block; font-size: 14.5px; font-weight: 600; margin-bottom: 3px; }
+  .home .tool-highlight span { color: var(--ink-soft); font-size: 13.5px; line-height: 1.45; }
 
   .home .faq-section { border-top: 1px solid var(--line); }
   .home .faq-list { max-width: 720px; }
@@ -808,10 +808,10 @@
     .home section { padding: 64px 0; }
     .home .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .home .problem-grid { grid-template-columns: 1fr; }
-    .home .cli-grid, .home .install-grid, .home .trust-grid, .home .pro-teaser-inner { grid-template-columns: 1fr; gap: 32px; }
+    .home .cli-grid, .home .install-grid, .home .trust-grid, .home .cable-tools-inner { grid-template-columns: 1fr; gap: 32px; }
     .home .settings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .home .cables-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .home .free-pro-split { padding: 56px 0; }
+    .home .local-first { padding: 56px 0; }
   }
   @media (max-width: 560px) {
     .home .feature-grid { grid-template-columns: 1fr; }
@@ -835,7 +835,7 @@
     .home .setting-card { padding: 18px; }
     .home .install-card { padding: 20px; }
     .home .install-card pre { font-size: 12px; padding: 12px 14px; }
-    .home .pro-highlight { padding: 14px 16px; }
+    .home .tool-highlight { padding: 14px 16px; }
   }
 </style>
 
@@ -860,8 +860,6 @@
       
         <a class="button secondary" href="https://github.com/darrylmorley/whatcable">GitHub</a>
       
-        <a class="button accent" href="/pro">Get Pro</a>
-      
     </div>
   </div>
 </nav>
@@ -874,8 +872,7 @@
   "operatingSystem": "macOS 14+",
   "applicationCategory": "UtilitiesApplication",
   "offers": [
-    { "@type": "Offer", "price": "0", "priceCurrency": "GBP", "name": "Free" },
-    { "@type": "Offer", "price": "9.99", "priceCurrency": "GBP", "name": "Pro" }
+    { "@type": "Offer", "price": "0", "priceCurrency": "GBP", "name": "Free" }
   ],
   "description": "Why is my MacBook charging slowly? WhatCable shows USB-C cable speed, charging power, and e-marker data in plain English. Free Mac app for Apple Silicon.",
   "url": "https://www.whatcable.uk",
@@ -923,17 +920,17 @@
         <a class="button secondary" href="#install">Install with Homebrew</a>
       </div>
       <p style="font-size: 14px; color: var(--ink-soft); margin-bottom: 24px;">
-        Or unlock advanced diagnostics with <a href="/pro" style="color: var(--accent); font-weight: 500;">WhatCable Pro<svg style="display:inline;vertical-align:middle;margin-left:3px;" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        Cable inspection, saved test history, quality diagnosis, and printable tags are all included.
       </p>
       <div class="meta-row">
-        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Open source, Pro optional</span>
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Open source, no paywall or subscription</span>
         <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Apple Silicon, macOS 14+</span>
         <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Signed and notarised</span>
         <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Available in 19 languages</span>
       </div>
     </div>
     <div class="hero-shot">
-      <img src="/screenshot.webp?v=1.1.7" alt="WhatCable menu bar popover showing two USB-C ports. One has no e-marker yet so WhatCable offers an Add this cable action. The other is carrying both data and DisplayPort video to a 100W charger over a named Anker Thunderbolt cable that WhatCable is tracking, with a Display Diagnostics note that the video is going through a HDMI adapter holding the display below its top mode.">
+      <img src="/screenshot.webp?v=1.1.7" alt="WhatCable menu bar popover showing two USB-C ports with cable identity, negotiated data speed, charging evidence, connected-device context, and local cable-test actions.">
     </div>
   </div>
 </header>
@@ -986,22 +983,22 @@
       <article class="feature"><div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg></div><h3>Active transports</h3><p>Identify USB 2, USB 3, USB4, Thunderbolt, and DisplayPort paths under the physical port where they are connected.</p></article>
       <article class="feature"><div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div><h3>Engineer mode</h3><p>Option-click or enable raw details to reveal the underlying IOKit properties when you need the registry-level facts.</p></article>
       <article class="feature"><div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h.01M10 12h.01M14 12h.01M18 12h.01"/></svg></div><h3>Device identity</h3><p>Match storage, hubs, docks, and peripherals back to the port they are using, including the negotiated USB speed.</p></article>
-      <article class="feature"><div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Built for macOS</h3><p>A focused menu bar app on Apple Silicon Macs. No helper daemon, no private API, no background uploads.</p></article>
+      <article class="feature"><div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Built for macOS</h3><p>A focused menu bar app on Apple Silicon Macs. No helper daemon, private API, or background network requests.</p></article>
       <article class="feature"><div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><h3>Speaks your language</h3><p>Fully translated into 19 languages, the diagnostic verdicts included, so you read what your cable is doing in your own language. Follows your Mac, or pick one in Settings.</p></article>
     </div>
   </div>
 </section>
 
-<section class="free-pro-split">
+<section class="local-first">
   <div class="wrap-wide">
-    <div class="free-pro-inner">
+    <div class="local-first-inner">
       <div>
-        <span class="section-tag">Free, with optional Pro</span>
-        <h2>See what your cables are doing right now.</h2>
-        <p>The free app tells you what your cable can do and, in plain English, where the bottleneck is. Pro shows you the full picture: live power flowing through each port, real-time PD contracts, the full negotiation breakdown of every connection, port health over time, and the raw VDO fingerprints behind every cable.</p>
-        <p>16 advanced features, £9.99 one-time, works on up to 2 Macs.</p>
-        <a href="/pro" class="button primary" style="margin-top: 20px;">
-          Unlock Pro
+        <span class="section-tag">Local and free</span>
+        <h2>Test, compare, diagnose, and label your cables.</h2>
+        <p>Save the same physical cable in several setups, compare its data, power, stability, and quality evidence, then create a printable speed plate with a string hole.</p>
+        <p>There is no account, licence, paywall, subscription, paid API, update service, or diagnostic upload. Your cable library stays on this Mac.</p>
+        <a href="/instructions#saved-cables" class="button primary" style="margin-top: 20px;">
+          See the local cable tools
           <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
         </a>
       </div>
@@ -1020,7 +1017,7 @@
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Readable summaries for quick cable checks.</span></li>
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Pipe JSON into <code>jq</code> for repeatable diagnostics.</span></li>
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Live updates as ports connect and disconnect with <code>--watch</code>.</span></li>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Full-screen live dashboard of ports, power, and Thunderbolt with <code>--dashboard</code> (Pro).</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Include the underlying IOKit properties with <code>--raw</code> when you need deeper evidence.</span></li>
         </ul>
       </div>
       <div class="terminal" aria-label="Command line example">
@@ -1078,8 +1075,8 @@
   <div class="wrap-wide">
     <div class="section-head">
       <span class="section-tag">Cable database</span>
-      <h2>Cables seen by WhatCable users.</h2>
-      <p>Every cable reported through the app gets added to a public, searchable database. Check if your cable has been seen before, or browse what others are using.</p>
+      <h2>A searchable reference of real e-markers.</h2>
+      <p>The bundled corpus preserves historical community reports and test-kit research. Browse real cable identities and suspicious patterns without uploading your own saved tests.</p>
     </div>
     <div class="cables-grid">
       <div class="cable-card"><span class="cable-speed usb4">USB4 80 Gbps</span><strong>CalDigit TB5 cable</strong><span class="cable-meta">240W, passive</span></div>
@@ -1111,30 +1108,25 @@
   </div>
 </section>
 
-<section class="pro-teaser">
+<section class="cable-tools" id="cable-tools">
   <div class="wrap-wide">
-    <div class="pro-teaser-inner">
-      <div class="pro-teaser-copy">
-        <span class="section-tag">Pro</span>
-        <h2>Need more? Pro goes deeper.</h2>
-        <p>The free app covers cable identity, charging info, device detection, and a plain-English verdict on what is limiting each link. Pro adds <strong>Cable history</strong> so a named cable's performance is recorded over time, <strong>Negotiation Diagnostics</strong> with Mac port, cable, and device side by side and the weak link called out, <strong>Display Diagnostics</strong> showing whether the link is carrying your monitor's full resolution and refresh, plus live power metering, PD contract inspection, port health counters, a full-screen terminal dashboard, and more. All from IOKit, no extra software needed.</p>
-        <p class="pro-teaser-price">£9.99 one-time. Works on up to 2 Macs.</p>
-        <div class="pro-teaser-actions">
-          <a class="button primary" href="/pro">
-            See what's included
+    <div class="cable-tools-inner">
+      <div class="cable-tools-copy">
+        <span class="section-tag">Cable lab</span>
+        <h2>Build evidence across several setups.</h2>
+        <p><strong>Save cable test</strong> records the current Mac, port, setup, data link, power, stability, and quality evidence. Repeat the test with another charger, dock, device, port, or Mac to narrow down where a problem follows.</p>
+        <p class="cable-tools-note">Everything is included and stored locally. No account, subscription, licence server, paid API, or cloud storage.</p>
+        <div class="cable-tools-actions">
+          <a class="button primary" href="/instructions#saved-cables">
+            Learn how to test cables
             <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
           </a>
         </div>
       </div>
-      <div class="pro-teaser-highlights">
-        <div class="pro-highlight"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div><strong>Cable history</strong><span>Add a cable, give it a name, and WhatCable records how it performs over time, with a verdict per cable.</span></div></div>
-        <div class="pro-highlight"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="4" height="9"/><rect x="10" y="7" width="4" height="13"/><rect x="17" y="3" width="4" height="17"/></svg><div><strong>Negotiation Diagnostics</strong><span>Mac port, cable, and device support side by side, with the weak link highlighted.</span></div></div>
-        <div class="pro-highlight"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><div><strong>Display Diagnostics</strong><span>Whether the link is carrying your monitor's full resolution and refresh, or falling short.</span></div></div>
-        <div class="pro-highlight"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><div><strong>Live power metering</strong><span>Watts, amps, and voltage per port, updating every 2 seconds.</span></div></div>
-        <div class="pro-highlight"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><div><strong>Port health counters</strong><span>Lifetime resets, shorts, errors, and FET failures per port.</span></div></div>
-        <div class="pro-highlight"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><div><strong>DP Alt Mode and EDID</strong><span>Lane count, link rate, and full monitor identity over USB-C.</span></div></div>
-        <div class="pro-highlight"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg><div><strong>PD contract inspector</strong><span>Full PDO list, active voltage/current, and mismatch flags.</span></div></div>
-        <div class="pro-highlight"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><div><strong>Terminal dashboard</strong><span>Live full-screen view of ports, power, and Thunderbolt with <code>--dashboard</code>.</span></div></div>
+      <div class="cable-tools-highlights">
+        <div class="tool-highlight"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div><strong>Local test history</strong><span>Name each physical cable and keep comparable setup snapshots together.</span></div></div>
+        <div class="tool-highlight"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="4" height="9"/><rect x="10" y="7" width="4" height="13"/><rect x="17" y="3" width="4" height="17"/></svg><div><strong>Evidence-based diagnosis</strong><span>Compare capability, negotiated speed, power, stability, and electrical evidence without inventing certainty.</span></div></div>
+        <div class="tool-highlight"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 11 3.83V3h-1v.83L.41 13.41a2 2 0 0 0 0 2.82l7.36 7.36a2 2 0 0 0 2.82 0l10-10a2 2 0 0 0 0-2.82z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><div><strong>Printable FreeCAD tags</strong><span>Create an editable speed plate, STEP model, and STL with a through-hole for string.</span></div></div>
       </div>
     </div>
   </div>
@@ -1148,9 +1140,9 @@
     </div>
     <div class="faq-list">
       <div class="faq-item"><h3>Does it work on Intel Macs?</h3><p>No. Intel Macs use Titan Ridge Thunderbolt controllers that don't expose USB-PD state or cable e-marker data through any public macOS API. WhatCable needs Apple Silicon (M1 or later) to read this information.</p></div>
-      <div class="faq-item"><h3>Is it really free?</h3><p>Yes. The WhatCable app is free and open source under the MIT licence. No ads, no tracking. WhatCable Pro (£9.99, optional) adds advanced diagnostics for power users. <a href="/pro" style="color: var(--accent);">See what's included.</a></p></div>
-      <div class="faq-item"><h3>What does WhatCable Pro add?</h3><p>Pro unlocks 16 advanced features including cable history (named cables with a recorded timeline), live power metering, Negotiation and Display Diagnostics, port health counters, PD contract inspection, and raw VDO identity. One-time £9.99, no subscription, works on up to 2 Macs. <a href="/pro" style="color: var(--accent);">See full features and comparison.</a></p></div>
-      <div class="faq-item"><h3>Does it phone home or collect data?</h3><p>No analytics, no telemetry, and nothing about you or your cables ever leaves your Mac. The one routine network call is a version check against the public GitHub Releases API, roughly every 6 hours. Diagnostic data only goes anywhere if you explicitly choose to contribute it. Check the source on GitHub if you want to verify.</p></div>
+      <div class="faq-item"><h3>Is it really free?</h3><p>Yes. The app and CLI are free and open source under the MIT licence, with no ads, paywall, licence key, premium tier, or subscription. Saved cable tests, quality diagnosis, and printable FreeCAD tags are included.</p></div>
+      <div class="faq-item"><h3>Where are my cable tests stored?</h3><p>On this Mac in a local JSON library. Nothing is uploaded, and no account or cloud service is used. Give each physical cable a name and short code, then record multiple setup snapshots to compare where a problem follows.</p></div>
+      <div class="faq-item"><h3>Does it phone home or collect data?</h3><p>No. The app has no analytics, telemetry, automatic update check, cable-report submission, or diagnostic-upload workflow. It makes no background network requests. The GitHub help action and FreeCAD download action open an external page in your browser only when you click them.</p></div>
       <div class="faq-item"><h3>Why does my cable show no e-marker data?</h3><p>Two reasons. Either the cable has no e-marker chip (cheap USB 2.0 cables and many cables rated at 3A or below don't have one), or it has a chip but macOS hasn't read it. macOS only asks a cable to identify itself when the connection needs it: a charge drawing more than 3A (a 5A cable on a high-wattage charger), or a Thunderbolt / USB4 link. Plug a marked cable into a low-power charger or a plain data connection and macOS may never query it, so there's nothing for WhatCable to show. To force the read, connect the cable to a high-wattage charger or a Thunderbolt device.</p></div>
       <div class="faq-item"><h3>Can it tell me if a cable is fake?</h3><p>Not definitively. The trust signals feature flags values that look unusual against the USB-PD spec, like a zero vendor ID or reserved bit patterns. A flag means "worth checking," not "definitely counterfeit."</p></div>
       <div class="faq-item"><h3>What languages is WhatCable available in?</h3><p>19, and the diagnostic verdicts are translated too, not just the menus: Armenian, Brazilian Portuguese, Dutch, English, French, German, Hindi, Italian, Japanese, Korean, Latvian, Norwegian, Polish, Russian, Simplified Chinese, Spanish, Traditional Chinese, Turkish, and Ukrainian. WhatCable follows your Mac's language by default, or you can pick one in Settings. Translations are community-refinable, so if something reads oddly in your language, <a href="https://github.com/darrylmorley/whatcable/issues" style="color: var(--accent);">open an issue</a> and we'll fix it.</p></div>
@@ -1245,12 +1237,6 @@
         <span class="sep">·</span>
       
         <a href="/blog">Blog</a>
-        <span class="sep">·</span>
-      
-        <a href="/pro">Pro</a>
-        <span class="sep">·</span>
-      
-        <a href="/support">Support</a>
         <span class="sep">·</span>
       
         <a href="/press">Press</a>

@@ -51,6 +51,19 @@ public struct USBPDSOP: Identifiable, Hashable {
 
     public var portKey: String { "\(parentPortType)/\(parentPortNumber)" }
 
+    /// Choose the cable e-marker identity that carries the most useful data.
+    /// macOS can publish both SOP' and SOP'' while only one contains the VDO
+    /// payload; blindly taking the first can make a fully readable cable look
+    /// unknown. Keep the empty endpoint as a fallback so callers can still
+    /// report that an e-marker exists but was not read on this connection.
+    public static func preferredCableIdentity(in identities: [USBPDSOP]) -> USBPDSOP? {
+        identities.first {
+            ($0.endpoint == .sopPrime || $0.endpoint == .sopDoublePrime) && !$0.vdos.isEmpty
+        } ?? identities.first {
+            $0.endpoint == .sopPrime || $0.endpoint == .sopDoublePrime
+        }
+    }
+
     /// Canonical in-session join key: normalised UUID when captured, else portKey.
     /// Internal only; never expose in JSON or text output.
     public var canonicalJoinKey: String {

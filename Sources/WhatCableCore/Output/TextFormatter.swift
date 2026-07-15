@@ -231,7 +231,7 @@ public enum TextFormatter {
         // several through one port, issue #271). The cable e-marker is passed
         // only so the verdict can exonerate (not convict) the cable on an
         // active-cable check.
-        let displayCable = identities.first { $0.endpoint == .sopPrime || $0.endpoint == .sopDoublePrime }
+        let displayCable = USBPDSOP.preferredCableIdentity(in: identities)
         for displayPort in displayPorts {
             guard let displayDiag = DisplayDiagnostic(dp: displayPort, cable: displayCable) else { continue }
             let displayColor = displayDiag.isWarning ? ANSI.yellow : ANSI.green
@@ -307,7 +307,7 @@ public enum TextFormatter {
         // Match the popover's behaviour: only render when at least one flag
         // fires, and use the same titles + details so wording stays
         // consistent across surfaces.
-        if let cable = identities.first(where: { $0.endpoint == .sopPrime || $0.endpoint == .sopDoublePrime }) {
+        if let cable = USBPDSOP.preferredCableIdentity(in: identities) {
             let partner = identities.first(where: { $0.endpoint == .sop })
             let trust = CableTrustReport(identity: cable, partner: partner)
             if !trust.isEmpty {
@@ -332,9 +332,8 @@ public enum TextFormatter {
         }
 
         if showRaw {
-            if let cable = identities.first(where: {
-                $0.endpoint == .sopPrime || $0.endpoint == .sopDoublePrime
-            }), let v2 = cable.activeCableVDO2 {
+            if let cable = USBPDSOP.preferredCableIdentity(in: identities),
+               let v2 = cable.activeCableVDO2 {
                 out += "\n" + ANSI.wrap(ANSI.bold, String(localized: "Active cable (VDO 2):", bundle: _coreLocalizedBundle)) + "\n"
                 out += rawRow("Physical connection", v2.physicalConnection.label)
                 out += rawRow("Active element", v2.activeElement.label)

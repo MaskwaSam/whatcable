@@ -153,7 +153,8 @@ public enum TrustFlag: Hashable {
     /// Note: the spec-defined sentinel `0xFFFF` (vendor opted out of
     /// USB-IF registration) is intentionally NOT a TrustFlag: it's
     /// allowed by the PD spec, so flagging it as a warning would be
-    /// misleading. It's surfaced via VendorDB / the cable report instead.
+    /// misleading. VendorDB's local vendor-name path surfaces the neutral
+    /// registration status instead.
     case zeroVendorID(corroborated: Bool)
 
     /// The e-marker's vendor ID is blank, but the plug (SOP partner)

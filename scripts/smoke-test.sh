@@ -157,24 +157,6 @@ if [[ ! -f "scripts/AppIcon.icns" ]]; then
 fi
 cp "scripts/AppIcon.icns" "${RESOURCES_DIR}/AppIcon.icns"
 
-echo "==> Building test kit probes (universal binaries)"
-PROBES_SRC_DIR="probes/test-kit"
-PROBES_DEST_DIR="${RESOURCES_DIR}/probes"
-if [[ -d "${PROBES_SRC_DIR}" ]]; then
-    mkdir -p "${PROBES_DEST_DIR}"
-    for src in "${PROBES_SRC_DIR}"/*.c; do
-        name=$(basename "${src}" .c)
-        echo "    ${name}"
-        clang -arch arm64 -arch x86_64 \
-            -framework IOKit -framework CoreFoundation \
-            -mmacosx-version-min="${MIN_OS}" \
-            -O2 -o "${PROBES_DEST_DIR}/${name}" "${src}"
-    done
-    echo "    $(ls "${PROBES_DEST_DIR}" | wc -l | tr -d ' ') probes compiled"
-else
-    echo "    WARN: ${PROBES_SRC_DIR} not found, skipping probe compilation"
-fi
-
 echo "==> Writing Info.plist"
 cat > "${CONTENTS_DIR}/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -257,15 +239,6 @@ if [[ -n "${DEVELOPER_ID}" ]]; then
         --sign "${DEVELOPER_ID}" \
         "${HELPERS_DIR}/${CLI_BIN_NAME}"
 
-    if [[ -d "${RESOURCES_DIR}/probes" ]]; then
-        echo "==> Signing test kit probes with Developer ID + hardened runtime"
-        for probe in "${RESOURCES_DIR}/probes"/*; do
-            codesign --force --options runtime --timestamp \
-                --sign "${DEVELOPER_ID}" \
-                "${probe}"
-        done
-    fi
-
     echo "==> Signing widget extension with Developer ID + hardened runtime"
     # The appex must be signed with its own entitlements (app-sandbox +
     # app-group), not the host app's. Sign order matters: nested bundles
@@ -284,11 +257,6 @@ if [[ -n "${DEVELOPER_ID}" ]]; then
 else
     echo "==> Ad-hoc signing (no DEVELOPER_ID set)"
     codesign --force --sign - "${HELPERS_DIR}/${CLI_BIN_NAME}"
-    if [[ -d "${RESOURCES_DIR}/probes" ]]; then
-        for probe in "${RESOURCES_DIR}/probes"/*; do
-            codesign --force --sign - "${probe}"
-        done
-    fi
     codesign --force --entitlements "${WIDGET_ENTITLEMENTS}" \
         --sign - "${PLUGINS_DIR}/${WIDGET_APPEX}"
     codesign --force --entitlements "${ENTITLEMENTS}" \
@@ -399,7 +367,7 @@ if [[ -n "${DEVELOPER_ID}" && -n "${NOTARY_PROFILE}" ]]; then
     # AppleDouble or .DS_Store files while the bundle sat on disk
     # during notarisation / stapling. Any file added between sign and
     # zip would fail `codesign --verify --deep --strict` downstream
-    # (which is what the in-app updater runs before installing).
+    # when a downloaded release archive is checked before installation.
     echo "==> Stripping macOS metadata sidecars (post-staple)"
     find "${APP_DIR}" -name "._*" -delete 2>/dev/null || true
     find "${APP_DIR}" -name ".DS_Store" -delete 2>/dev/null || true
@@ -409,18 +377,17 @@ if [[ -n "${DEVELOPER_ID}" && -n "${NOTARY_PROFILE}" ]]; then
     ( cd "${DIST_DIR}" && ditto --norsrc -c -k --keepParent "${APP_NAME}.app" "${APP_NAME}.zip" )
 
     # Belt-and-braces: extract the final zip into a scratch directory
-    # and run `codesign --verify --deep --strict`. This catches the
-    # exact failure mode the in-app updater hits (sealed-resource
-    # mismatch from cruft that was zipped but not signed). Failing
-    # here aborts the script before publishing a broken release.
-    echo "==> Verifying signed bundle in final zip (unzip, not ditto, to match updater)"
+    # and run `codesign --verify --deep --strict`. This catches a
+    # sealed-resource mismatch from cruft that was zipped but not signed.
+    # Failing here aborts the script before publishing a broken release.
+    echo "==> Verifying signed bundle in final zip"
     _VERIFY_DIR=$(mktemp -d)
     unzip -q "${DIST_DIR}/${APP_NAME}.zip" -d "${_VERIFY_DIR}"
     if codesign --verify --deep --strict --verbose=2 "${_VERIFY_DIR}/${APP_NAME}.app" 2>&1 | sed 's/^/    /'; then
         echo "    Signed bundle in zip verifies clean."
     else
         echo "ERROR: codesign --verify --deep --strict failed on the final zip." >&2
-        echo "       This is the failure mode the in-app updater would hit." >&2
+        echo "       The published archive would fail downstream signature checks." >&2
         rm -rf "${_VERIFY_DIR}"
         exit 1
     fi

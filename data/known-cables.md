@@ -1,23 +1,23 @@
 # Known cables
 
-A working list of USB-C cables that have been reported to WhatCable via the
-in-app "Report this cable" flow. This is a memory aid for future trust-signal
-and inventory work, seeded from the closed [`cable-report`](https://github.com/darrylmorley/whatcable/issues?q=label%3Acable-report)
-issues on GitHub.
+A curated local reference of USB-C cable fingerprints. Most rows are
+historical snapshots from closed [`cable-report`](https://github.com/darrylmorley/whatcable/issues?q=label%3Acable-report)
+issues on GitHub; a few came from the preserved research corpus. The source
+links remain in the table as provenance, but the app has no reporting or
+upload workflow and never appends to this file.
 
-The full reports (with reporter notes, dates, and triage replies) live on the
-issue tracker. This file holds a condensed, deduplicated view of the e-marker
-fingerprints. Vendor names below come from the bundled USB-IF list (shipped
-with WhatCable v0.8.1 onwards), not from whatever name the reporting build
-showed at the time.
+For historical rows, the linked issues retain reporter notes, dates, and
+triage replies. This file holds the reviewed, condensed view of the e-marker
+fingerprints. Vendor names below come from the bundled USB-IF list, not from
+whatever name an older build showed when the observation was recorded.
 
 ## Why this file exists
 
-WhatCable's [issue template](../.github/ISSUE_TEMPLATE/cable-report.yml)
-states the goal: a public database of known-good and counterfeit USB-C cable
-fingerprints. The Cable Trust Signals work (see `planning/cable-trust-signals.md`)
-will eventually consume a curated subset of this. For now it is a flat
-hand-maintained markdown table; format may change once the consumer exists.
+`scripts/build-cable-db.swift` imports this hand-maintained table into the
+read-only `whatcable.db` bundled with the app, where it supports local cable
+identification and trust context. The same curated data is rendered for the
+website. Keeping the Markdown source makes every row auditable without a
+server, account, subscription, or runtime network request.
 
 ## Table
 
@@ -187,47 +187,30 @@ Patterns the planned Cable Trust Signals heuristics should pick up:
    enforces `UNIQUE(vid, pid)` and skips the later row as a duplicate
    identity, so only the first-seen tier ships; the 80 Gbps Sumitomo and
    3 A Chant Sincere rows above exist in this markdown but not in the db
-   or on the website. `CableReport`'s brand lookup also matches on
-   VID + PID alone, so the surviving row's brand is applied to both
-   cables. The dedup is right for the same cable re-reported twice and
-   wrong for two cables sharing an e-marker chip; telling those apart
-   needs the Cable VDO in the key.
+   or on the website. The bundled database lookup also matches on VID + PID
+   alone, so the surviving row's brand is applied to both cables. The dedup
+   is right for duplicate observations of the same cable and wrong for two
+   cables sharing an e-marker chip; telling those apart needs the Cable VDO
+   in the key.
 
-## Adding new entries
+## Maintaining the curated reference
 
-When a new cable-report issue lands and you've triaged + closed it,
-the workflow is:
+New rows are added manually from evidence you can review locally. Record the
+brand/model context, decoded fingerprint fields, and a durable source link or
+a clear local-corpus note. Do not add personal information or affiliate URLs.
+Keep the table sorted consistently and update the trust-signal notes when an
+observation reveals a new pattern.
+
+After editing the table, rebuild the bundled database and generated site data:
 
 ```bash
-swift scripts/sync-cable-reports.swift     # pulls rows from gh
-swift scripts/render-known-cables.swift    # rebuilds docs/cables.html
+swift scripts/build-cable-db.swift
+swift scripts/render-known-cables.swift
+bun run site:build
 ```
 
-The sync script reads every closed `cable-report` issue via `gh`, parses
-the e-marker fingerprint table, looks up canonical USB-IF vendor names
-from the bundled TSV, and rewrites the table block above. Existing rows'
-"Brand / model context" cells are preserved by issue number; brand new
-rows land with `(needs review)` as a placeholder.
-
-After running the sync:
-
-1. Look at any rows still showing `(needs review)`. Open the source issue,
-   read the reporter's "What's the story" notes, and replace the
-   placeholder with a one-line phrase covering brand and purchase context.
-   Strip Amazon affiliate links, full product titles, and anything that
-   reads as personal context.
-2. If the report shows a trust-signal pattern (marketing / e-marker
-   mismatch, unregistered VID + no cert, zeroed fields, impossible PDOs),
-   add a bullet to the Patterns section above.
-3. Re-run the renderer if you edited the markdown again.
-4. Commit `data/known-cables.md` and `docs/cables.html` together.
-
-If you need to fix a row by hand (say a vendor name TSV entry was wrong
-upstream), edit `data/known-cables.md` directly. The sync script will
-preserve your edits as long as they live in the "Brand / model context"
-column. Other columns get rewritten on next sync, so structural changes
-need to land in the script or the underlying issue body.
-
-This file is not bundled into the app. It is a human reference. When the
-trust-signals or inventory features need this data at runtime, we'll
-formalise it then.
+The first command regenerates the app's bundled, local SQLite reference and
+the website JSON. The second regenerates the no-JavaScript table partial;
+Eleventy then rebuilds the static pages. Review those generated artifacts
+with the Markdown change. At runtime the app only reads the bundled database;
+it does not contact GitHub or upload cable observations.

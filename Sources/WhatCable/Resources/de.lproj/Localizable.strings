@@ -11,27 +11,16 @@
 "Cancel" = "Abbrechen";
 "Charger connected" = "Ladegerät verbunden";
 "Charger disconnected" = "Ladegerät getrennt";
-"Check for Updates…" = "Nach Updates suchen…";
 "Connected devices" = "Verbundene Geräte";
 "Connected: %@" = "Verbunden: %@";
 "Connection" = "Verbindung";
 "Display" = "Anzeige";
 "Desktop Mac: charger identity (FedDetails) is not available." = "Desktop-Mac: Ladegerät-Identität (FedDetails) ist nicht verfügbar.";
 "Done" = "Fertig";
-"Downloading…" = "Wird heruntergeladen…";
-"Newer version found, installing it…" = "Neuere Version gefunden, wird installiert…";
-"Checking for the latest version…" = "Suche nach der neuesten Version…";
-"File a GitHub issue with this cable's e-marker fingerprint" = "GitHub-Issue mit dem e-Marker-Fingerabdruck dieses Kabels erstellen";
 "Font size" = "Schriftgröße";
 "Opacity" = "Deckkraft";
-"Helps the maintainer reproduce charger / cable behavior tied to specific hardware." = "Hilft dem Entwickler, das Ladegerät-/Kabelverhalten für bestimmte Hardware zu reproduzieren.";
 "Hide empty ports" = "Leere Anschlüsse ausblenden";
 "Host (%@)" = "Host (%@)";
-"Include Mac model and macOS version" = "Mac-Modell und macOS-Version einschließen";
-"Install failed: %@" = "Installation fehlgeschlagen: %@";
-"This account can't update apps in this location. Download the new version from whatcable.uk, or update with Homebrew." = "Dieses Konto kann Apps an diesem Speicherort nicht aktualisieren. Lade die neue Version von whatcable.uk herunter oder aktualisiere mit Homebrew.";
-"Install update" = "Update installieren";
-"Installing, WhatCable will relaunch" = "Installation läuft, WhatCable wird neu gestartet";
 "Keep window open" = "Fenster offen halten";
 "Language" = "Sprache";
 "Launch at login" = "Bei Anmeldung starten";
@@ -49,18 +38,13 @@
 "Nothing connected" = "Nichts verbunden";
 "Notifications" = "Mitteilungen";
 "Notify on cable changes" = "Bei Kabelwechsel benachrichtigen";
-"Notify on app updates" = "Bei App-Updates benachrichtigen";
-"Open in GitHub" = "In GitHub öffnen";
-"Opens a pre-filled GitHub issue in your browser. Nothing is sent until you submit there." = "Öffnet ein vorausgefülltes GitHub-Issue in deinem Browser. Es wird nichts gesendet, bis du es dort absendest.";
 "Optical" = "Optisch";
 "PD source" = "PD-Quelle";
 "Plug events" = "Anschlussereignisse";
-"Preview of what will be included:" = "Vorschau der enthaltenen Daten:";
 "Provisioned" = "Bereitgestellt";
 "Quit" = "Beenden";
 "Quit %@" = "%@ beenden";
 "Refresh" = "Aktualisieren";
-"Report this cable" = "Dieses Kabel melden";
 "Runs as a regular Dock app with a window." = "Läuft als normale Dock-App mit Fenster.";
 "System Default" = "Systemstandard";
 "Settings" = "Einstellungen";
@@ -76,31 +60,15 @@
 "USB device" = "USB-Gerät";
 "USB device disconnected" = "USB-Gerät getrennt";
 "Unknown" = "Unbekannt";
-"Verifying signature…" = "Signatur wird überprüft…";
-"View release" = "Release anzeigen";
-"What gets shared?" = "Was wird geteilt?";
-"WhatCable %@ is available" = "WhatCable %@ ist verfügbar";
 "WhatCable on GitHub" = "WhatCable auf GitHub";
 "Yes" = "Ja";
-"You're on %@" = "Du nutzt %@";
 "%lld USB devices" = "%lld USB-Geräte";
 "active" = "aktiv";
 "no active link" = "kein aktiver Link";
 
 
-/* Test Kit / Contribute Diagnostic Data consent + notifications (previously missing keys) */
 "%lld devices removed" = "%lld Geräte entfernt";
-"COMMUNITY" = "COMMUNITY";
-"Contribute Diagnostic Data" = "Diagnosedaten beitragen";
-"Contribute Diagnostic Data…" = "Diagnosedaten beitragen…";
-"Privacy" = "Datenschutz";
 "Pro" = "Pro";
-"Proceed" = "Fortfahren";
-"Raw IOKit registry properties for each USB-C port, the model and capabilities of any connected display (its EDID, with the serial number removed), your macOS version, and chip type. This is the same data visible in System Information." = "Rohe IOKit-Registry-Eigenschaften für jeden USB-C-Anschluss, das Modell und die Fähigkeiten eines angeschlossenen Displays (seine EDID, mit entfernter Seriennummer), deine macOS-Version und der Chip-Typ. Dies sind dieselben Daten, die in „Systeminformationen“ sichtbar sind.";
-"What happens" = "Was passiert";
-"What is collected" = "Was wird erfasst";
-"WhatCable runs %lld IOKit probes that read raw USB-C and Thunderbolt data from your Mac's port controller registers. The results are sent to a secure server to help improve cable and port detection." = "WhatCable führt %lld IOKit-Probes aus, die USB-C- und Thunderbolt-Rohdaten aus den Anschlusscontroller-Registern deines Mac auslesen. Die Ergebnisse werden an einen sicheren Server gesendet, um die Kabel- und Anschlusserkennung zu verbessern.";
-"Your machine's hardware UUID is hashed with SHA-256 before sending. No names, accounts, serial numbers, or personal data are collected or stored." = "Die Hardware-UUID deines Geräts wird vor dem Senden mit SHA-256 gehasht. Es werden keine Namen, Konten, Seriennummern oder personenbezogenen Daten erfasst oder gespeichert.";
 
 /* Negotiation diagnostics + Pro UX (PR #55). English; non-English to be refined by the community translation flow. */
 "Back" = "Zurück";
